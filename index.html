@@ -55,7 +55,8 @@ nav a:first-child{margin-right:auto;font-weight:850;font-stretch:125%}
 .gaya img{border-radius:12px;border:1px solid #3a3a3a}
 ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .kepala{display:grid;gap:14px;margin-bottom:32px}
-#utama{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-bottom:28px;background:#000}
+.main{position:relative;display:block;height:100%}.main img{width:100%;height:100%;object-fit:cover;display:block}.main::after{content:"";position:absolute;inset:0;margin:auto;width:72px;height:50px;border-radius:13px;background:#f00 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat}
+#utama{overflow:hidden;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-bottom:28px;background:#000}
 .vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
 .vid a{text-decoration:none;font-weight:650;line-height:1.35;display:grid;gap:10px;align-content:start}
 .vid a:hover{text-decoration:underline}
@@ -179,6 +180,10 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <footer><a href="https://github.com/muhdnaqib123">GitHub</a><a href="https://portal.muhdnaqib.my.id">Portal API</a><a href="https://kemudi.muhdnaqib.my.id">Kemudi</a><a href="https://www.youtube.com/watch?v=Izekxp8dcu8">YouTube</a><a href="#">Balik ke atas</a></footer></div></section></div>
 
 <script>{
+// Jika pelayan menyekat iframe YouTube (header CSP), tunjuk gambar yang membuka video di YouTube
+const ganti=v=>{const a=document.createElement('a');a.className='main';a.href='https://www.youtube.com/watch?v='+v;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Tonton Perang gara-gara seekor babi di YouTube');a.innerHTML='<img src="img/video-babi.jpg" alt="">';return a};
+document.addEventListener('securitypolicyviolation',e=>{if(!/youtube/.test(e.blockedURI))return;const u=document.getElementById('utama'),v=u.dataset.v;if(u.tagName==='IFRAME'){const a=ganti(v);a.id='utama';a.dataset.v=v;u.replaceWith(a)}
+const k=document.getElementById('yt');if(k.querySelector('iframe')){k.replaceChildren(ganti(v));k.dataset.sekat='1'}});
 const isi=(id,a,f)=>document.getElementById(id).innerHTML=a.map(f).join('');
 isi('vid',[['menari','4HWgy0NyXdE','Wabak menari 1518'],['molases','3qyw0mK39Lk','Tsunami sirap gula Boston'],['karansebes','rbbbT1xr_3w','Tentera yang berperang sesama sendiri'],['emu','jaOoqCAc5kM','The Great Emu War'],['ulser','a1GWQmXbeuM','He drank bacteria, then won a Nobel']],
 ([n,v,t])=>`<a href="https://www.youtube.com/watch?v=${v}"><img src="img/video-${n}.jpg" alt="" width="800" height="450" loading="lazy">${t}</a>`);

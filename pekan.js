@@ -290,7 +290,7 @@ async function mula() {
     const di = Math.abs(st.p - iv) < .02 && Math.abs(st.v) < .5 && !anim;
     if (!yt && !tenang && Math.abs(st.p - iv) < 1.1) { yt = document.createElement('iframe'); yt.title = 'Video animasi di YouTube'; yt.allow = 'autoplay; encrypted-media; picture-in-picture'; yt.referrerPolicy = 'strict-origin-when-cross-origin'; yt.src = `https://www.youtube-nocookie.com/embed/${VID}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${VID}&origin=${encodeURIComponent(location.origin)}`; yt.onload = () => { const q = setInterval(() => { yt.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); if (ytMain) clearInterval(q); }, 500); setTimeout(() => clearInterval(q), 20000); }; kotak.append(yt); }
     if (di !== ytDekat) { ytDekat = di; suruh(di ? 'playVideo' : 'pauseVideo'); if (!di && ytBunyi) { suruh('mute'); ytBunyi = false; pasang(); } }
-    const buka = di && ytMain; kotak.classList.toggle('buka', buka); if (!buka) return;
+    const buka = di && (ytMain || !!kotak.dataset.sekat); kotak.classList.toggle('buka', buka); if (!buka) return;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of [[-7.4, -4.165], [7.4, 4.165], [-7.4, 4.165], [7.4, -4.165]]) { sudutLayar.set(x, y, 0); layar.localToWorld(sudutLayar).project(cam); const a = (sudutLayar.x + 1) / 2 * w, b = (1 - sudutLayar.y) / 2 * h; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
     const kw = Math.min(w - 16, Math.max(x1 - x0, 356)), kh = Math.max(200, kw * 9 / 16); kotak.style.cssText = `width:${kw}px;height:${kh}px;left:${(x0 + x1 - kw) / 2}px;top:${(y0 + y1 - kh) / 2}px`; // YouTube perlukan sekurang-kurangnya 200 px
   }

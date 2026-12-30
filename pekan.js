@@ -5,8 +5,8 @@ import * as T from './lib/three.module.min.js';
 const $ = id => document.getElementById(id), root = document.documentElement;
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HENTIAN = [['danial', 'Danial'], ['kemudi', 'Kemudi'], ['video', 'Video animasi'], ['bot', 'Bot Telegram'], ['portal', 'Portal API'],
-  ['autopost', 'Autoposting'], ['elevenlabs', 'ElevenLabs'], ['gayafoto', 'GayaFoto'], ['makmal', 'Makmal'], ['tempah', 'Tempah bot']];
-const N = HENTIAN.length, JALAN = 34, TAPAK = 50, sudut = i => i / N * Math.PI * 2;
+  ['autopost', 'Autoposting'], ['elevenlabs', 'ElevenLabs'], ['gayafoto', 'GayaFoto'], ['booth', 'Photobooth'], ['vps', 'Bilik server'], ['makmal', 'Makmal'], ['tempah', 'Tempah bot']];
+const N = HENTIAN.length, JALAN = 41, TAPAK = 57, sudut = i => i / N * Math.PI * 2;
 const W = { oren: '#ff8d1a', tanah: '#ffae52', merah: '#d92a1c', ink: '#191310', biru: '#1d4ed8', putih: '#ffffff', kuning: '#ffe04a', jalan: '#3a2c26' };
 
 let gl;
@@ -41,20 +41,20 @@ async function mula() {
   const rata = (a, b, c, y) => { const o = add(scene, new T.RingGeometry(a, b, 128), c, 0, y, 0, false); o.rotation.x = -Math.PI / 2; return o; };
   const tanah = add(scene, new T.CircleGeometry(190, 64), W.tanah, 0, 0, 0, false); tanah.rotation.x = -Math.PI / 2;
   rata(JALAN - 6.4, JALAN + 6.4, '#ffe3bd', .02); rata(JALAN - 5, JALAN + 5, W.jalan, .04);
-  const garis = new T.InstancedMesh(new T.BoxGeometry(.28, .02, 1.7), M(W.putih), 60), d0 = new T.Object3D();
-  for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; d0.position.set(Math.cos(a) * JALAN, .06, Math.sin(a) * JALAN); d0.rotation.y = -a; d0.updateMatrix(); garis.setMatrixAt(i, d0.matrix); } scene.add(garis);
-  const tasik = add(scene, new T.CircleGeometry(13, 48), '#3a86e8', 0, .05, 0, false); tasik.rotation.x = -Math.PI / 2; rata(13, 14.2, '#ffe3bd', .05);
+  const garis = new T.InstancedMesh(new T.BoxGeometry(.28, .02, 1.7), M(W.putih), 72), d0 = new T.Object3D();
+  for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; d0.position.set(Math.cos(a) * JALAN, .06, Math.sin(a) * JALAN); d0.rotation.y = -a; d0.updateMatrix(); garis.setMatrixAt(i, d0.matrix); } scene.add(garis);
+  const tasik = add(scene, new T.CircleGeometry(19, 48), '#3a86e8', 0, .05, 0, false); tasik.rotation.x = -Math.PI / 2; rata(19, 20.2, '#ffe3bd', .05);
 
   // bukit, pokok dan rumah kedai di belakang
   let benih = 7; const rnd = () => (benih = benih * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < 34; i++) { const a = i / 34 * Math.PI * 2 + rnd() * .1, r = 96 + rnd() * 22, s = 13 + rnd() * 15; const b = add(scene, new T.SphereGeometry(s, 20, 12), i % 2 ? '#e8641c' : '#d9501a', Math.cos(a) * r, -s * .35, Math.sin(a) * r, false); b.scale.y = .8 + rnd() * .5; }
+  for (let i = 0; i < 34; i++) { const a = i / 34 * Math.PI * 2 + rnd() * .1, r = 104 + rnd() * 22, s = 13 + rnd() * 15; const b = add(scene, new T.SphereGeometry(s, 20, 12), i % 2 ? '#e8641c' : '#d9501a', Math.cos(a) * r, -s * .35, Math.sin(a) * r, false); b.scale.y = .8 + rnd() * .5; }
   const pokok = [];
-  for (let i = 0; i < 120; i++) { const a = rnd() * Math.PI * 2, r = i < 22 ? 17 + rnd() * 7 : 60 + rnd() * 26; pokok.push([a, r, .7 + rnd() * .7]); }
+  for (let i = 0; i < 120; i++) { const a = rnd() * Math.PI * 2, r = i < 22 ? 23 + rnd() * 6 : 68 + rnd() * 24; pokok.push([a, r, .7 + rnd() * .7]); }
   const batang = new T.InstancedMesh(new T.CylinderGeometry(.18, .26, 2, 7), M('#7a3b16'), 120), daun = new T.InstancedMesh(new T.IcosahedronGeometry(1.5, 1), M('#2f7d43'), 120); daun.castShadow = true;
   pokok.forEach(([a, r, s], i) => { const rendah = r < 30 ? .55 : 1; d0.rotation.set(0, a * 9, 0); d0.scale.setScalar(s * rendah); d0.position.set(Math.cos(a) * r, s * rendah, Math.sin(a) * r); d0.updateMatrix(); batang.setMatrixAt(i, d0.matrix); d0.position.y = 2.9 * s * rendah; d0.updateMatrix(); daun.setMatrixAt(i, d0.matrix); }); d0.scale.setScalar(1); scene.add(batang, daun);
   const tapak = (a, r) => { const g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); scene.add(g); return g; };
   const cat = [W.putih, W.kuning, W.merah, '#ffd2a1', W.biru];
-  for (let i = 0; i < N; i++) { const g = tapak(sudut(i) + Math.PI / N, 57); for (let k = -1; k < 2; k++) { const h = 4.5 + rnd() * 4, x = k * 4.4; box(g, 4.2, h, 5, cat[(i + k + 6) % 5], x, 0, 0); box(g, 4.4, .5, 5.4, W.ink, x, h, 0); for (let y = 2.8; y < h - 1; y += 2) for (const dx of [-1, 1]) box(g, 1, 1.1, .1, '#5b3a29', x + dx, y, 2.52); box(g, 3, 1.8, .1, '#5b3a29', x, 0, 2.52); } }
+  for (let i = 0; i < N; i++) { const g = tapak(sudut(i) + Math.PI / N, 65); for (let k = -1; k < 2; k++) { const h = 4.5 + rnd() * 4, x = k * 4.4; box(g, 4.2, h, 5, cat[(i + k + 6) % 5], x, 0, 0); box(g, 4.4, .5, 5.4, W.ink, x, h, 0); for (let y = 2.8; y < h - 1; y += 2) for (const dx of [-1, 1]) box(g, 1, 1.1, .1, '#5b3a29', x + dx, y, 2.52); box(g, 3, 1.8, .1, '#5b3a29', x, 0, 2.52); } }
 
   // ---- hentian
   const pilih = []; const S = HENTIAN.map(([id, nama], i) => {
@@ -65,25 +65,15 @@ async function mula() {
     for (const x of [-3.2, 3.2]) box(g, .22, 1.1, .22, W.ink, x, 0, 5.2);
     return g;
   });
-  const [gD, gK, gV, gB, gP, gA, gE, gG, gM, gT] = S;
+  const [gD, gK, gV, gB, gP, gA, gE, gG, gF, gR, gM, gT] = S;
 
   // Danial: papan iklan dengan gambar sebenar
   for (const x of [-3, 3]) box(gD, .5, 4, .5, W.ink, x, 0, -1.2);
   papan(gD, 9.6, 10.5, .5, .5, W.merah, 0, 3, -.8); skrin(gD, 8.8, 9.68, muat('danial.jpg'), 0, 3.4, -.27);
 
-  // Kemudi: skrin kereta gergasi dengan laluan bergerak
-  const laluan = [[150, 420], [235, 330], [240, 215], [420, 240], [560, 250], [560, 120], [700, 95]];
-  const peta = kanvas(800, 470, (c, w, h, k = 0) => {
-    c.fillStyle = '#dce9ff'; c.fillRect(0, 0, w, h); c.fillStyle = '#a9cdf5'; c.beginPath(); c.ellipse(720, 20, 190, 120, 0, 0, 7); c.fill(); c.fillStyle = '#bfe3b8'; c.beginPath(); c.ellipse(170, 400, 130, 80, 0, 0, 7); c.fill();
-    c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 26; for (const l of [[[90, 190], [420, 240], [820, 260]], [[240, -10], [235, 330], [280, 490]], [[560, -10], [560, 250], [600, 490]]]) { c.beginPath(); l.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.stroke(); }
-    c.strokeStyle = W.biru; c.lineWidth = 17; c.beginPath(); laluan.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.stroke();
-    const f = k % 1 * (laluan.length - 1), n = Math.min(Math.floor(f), laluan.length - 2), [a, b] = [laluan[n], laluan[n + 1]], u = f - n, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
-    c.fillStyle = W.merah; c.beginPath(); c.arc(700, 95, 20, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 36, 0, 7); c.fill();
-    c.save(); c.translate(x, y); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2); c.fillStyle = W.biru; c.beginPath(); c.moveTo(0, -25); c.lineTo(18, 19); c.lineTo(0, 9); c.lineTo(-18, 19); c.fill(); c.restore();
-    c.fillStyle = W.ink; c.fillRect(0, 0, 84, h); [W.biru, W.oren, '#fff'].forEach((q, i) => { c.fillStyle = q; c.beginPath(); c.arc(42, 64 + i * 74, 24, 0, 7); c.fill(); });
-  });
-  papan(gK, 14.6, 9, 1.2, 1, '#2b2523', 0, 1.6, -1.4); skrin(gK, 13.2, 7.75, peta.t, 0, 2.2, -.17); box(gK, 6, 1.8, 2, W.ink, 0, 0, -1);
-  let kP = 0; gerak.push((t, dt, i) => { if (i === 1 && (kP += dt) > .05) { kP = 0; peta.lukis(t * .09); } });
+  // Kemudi: skrin kereta gergasi dengan tangkapan skrin sebenar
+  papan(gK, 14.6, 9, 1.2, 1, '#2b2523', 0, 1.6, -1.4); skrin(gK, 13.2, 7.73, muat('img/kemudi.jpg'), 0, 2.2, -.17); box(gK, 6, 1.8, 2, W.ink, 0, 0, -1);
+  const jarum = new T.Group(); jarum.position.set(5.6, 11.6, -.8); gK.add(jarum); const js = new T.Shape(); [[0, 1.7], [1.25, -1.3], [0, -.6], [-1.25, -1.3]].forEach((q, i) => js[i ? 'lineTo' : 'moveTo'](...q)); add(jarum, new T.ExtrudeGeometry(js, { depth: .5, bevelSize: .1, bevelThickness: .1, bevelSegments: 2 }), W.putih, 0, 0, -.25); gerak.push(t => { jarum.rotation.y = t; jarum.position.y = 11.6 + Math.sin(t * 1.7) * .25; });
 
   // Video: panggung pandu masuk
   const tv = ['babi', 'menari', 'molases', 'karansebes', 'emu', 'ulser'].map(n => muat(`img/video-${n}.jpg`));
@@ -91,9 +81,9 @@ async function mula() {
   let vi = 0; gerak.push(t => { const n = Math.floor(t / 2.6) % 6; if (n !== vi) { vi = n; layar.material.map = tv[n]; } });
 
   // Bot: tiga telefon, mesej keluar satu-satu
-  [['Shopee UGC Bot', ['Tampal link produk', 'Tulis skrip...', 'Siap. Ini video awak.']], ['JagaMakan', ['Hantar gambar makan', 'Dah direkod.', 'Jangan lupa makan!']], ['Post Mudah', ['Post esok 9 pagi', 'Dah masuk jadual.', 'Dah naik!']]].forEach(([nama, pesan], i) => {
+  [['Shopee UGC Bot', ['Tampal link produk', 'Tulis skrip...', 'Siap. Ini video awak.']], ['JagaMakan', ['Hantar gambar makan', 'Dah direkod.', 'Streak 7 hari!']], ['Post Mudah', ['Post esok 9 pagi', 'Dah masuk jadual.', 'Dah naik!']], ['BotSakti', ['Kucing naik motor', 'Menjana gambar...', 'Siap. Pilih satu.']]].forEach(([nama, pesan], i) => {
     const k = kanvas(440, 800, (c, w, h, n = 3) => { c.fillStyle = '#ffe6c7'; c.fillRect(0, 0, w, h); c.fillStyle = W.biru; c.fillRect(0, 0, w, 110); tulis(c, nama, 28, 60, 40, '#fff', 'left'); pesan.slice(0, n).forEach((s, j) => { c.font = '700 31px Archivo'; const q = Math.min(c.measureText(s).width + 44, 400), y = 160 + j * 116, x = j ? 22 : w - q - 22; rr(c, x, y, q, 84, 26, j ? '#fff' : W.ink); tulis(c, s, x + 22, y + 44, 31, j ? W.ink : '#fff', 'left', 700); }); rr(c, 22, h - 96, w - 44, 70, 35, '#fff'); });
-    const p = new T.Group(); p.position.set((i - 1) * 5.4, 0, i === 1 ? .4 : -1); p.rotation.y = (1 - i) * .16; gB.add(p);
+    const p = new T.Group(); p.position.set((i - 1.5) * 4.7, 0, i % 3 ? .2 : -1); p.rotation.y = (1.5 - i) * .11; p.scale.setScalar(.9); gB.add(p);
     papan(p, 4.9, 9, .5, .6, W.ink, 0, .8, -.3); skrin(p, 4.4, 8, k.t, 0, 1.3, .22); box(p, 3, .9, 1.6, W.merah, 0, 0, 0);
     let n = 3; gerak.push((t, d, s) => { const q = s === 3 ? 1 + Math.floor((t + i * .5) / 1.1) % 5 : 3; if (q !== n) k.lukis(n = q); p.position.y = Math.sin(t * 1.4 + i) * .12 + .12; });
   });
@@ -124,6 +114,20 @@ async function mula() {
   const kilat = box(gG, 2.6, 1, .2, new T.MeshBasicMaterial({ color: '#fff' }), 0, 7.15, -.25); gerak.push(t => { const u = t % 3; kilat.material.color.setScalar(u < .16 ? 1 : .55); kilat.scale.set(u < .16 ? 1.25 : 1, u < .16 ? 1.4 : 1, 1); });
   const foto = muat('img/gaya-kad.jpg'); ['#ffffff', '#ffcf8a', '#9fc4ff'].forEach((c, i) => { const k = new T.Group(); k.position.set([-6.6, 6.6, 7.4][i], [1, 1, 4.6][i], [1.6, 1.6, -.5][i]); k.rotation.z = [.12, -.1, .08][i]; gG.add(k); box(k, 3.3, 3, .12, W.putih, 0, -1.2, 0); const s = skrin(k, 2.9, 2.2, foto, 0, -.6, .08); s.material.color.set(c); });
 
+  // Photobooth: pondok, tirai dan strip Polaroid keluar
+  box(gF, 8, 9, 5.4, W.merah, -1.8, .3, -2.4); box(gF, 8.4, .6, 5.8, W.putih, -1.8, 9.3, -2.4); box(gF, 3.4, 6.2, .2, W.ink, -3.6, .3, .35);
+  const lipat = new T.InstancedMesh(new T.CylinderGeometry(.26, .26, 4.4, 10), M(W.kuning), 7); for (let i = 0; i < 7; i++) { d0.rotation.set(0, 0, 0); d0.position.set(-5.05 + i * .48, 4.2, .55); d0.updateMatrix(); lipat.setMatrixAt(i, d0.matrix); } lipat.castShadow = true; gF.add(lipat);
+  const lampu = kanvas(640, 130, (c, w, h) => { c.fillStyle = W.ink; c.fillRect(0, 0, w, h); tulis(c, 'PHOTOBOOTH', w / 2, h / 2 + 4, 82, W.kuning); }).t; skrin(gF, 7, 1.42, lampu, -1.8, 7.3, .33);
+  add(gF, new T.CylinderGeometry(.95, .95, .3, 28), W.ink, .6, 5, .4).rotation.x = Math.PI / 2; add(gF, new T.SphereGeometry(.62, 18, 12), '#cfe0fb', .6, 5, .42);
+  const muka = kanvas(300, 880, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); ['#ffcf8a', '#9fc4ff', '#ffb3a7'].forEach((q, i) => { const y = 24 + i * 266, cx = w / 2, cy = y + 124; c.fillStyle = q; c.fillRect(24, y, w - 48, 246); c.fillStyle = '#fff'; c.strokeStyle = W.ink; c.lineWidth = 9; c.beginPath(); c.arc(cx, cy, 74, 0, 7); c.fill(); c.stroke(); c.fillStyle = W.ink; for (const x of [-26, 26]) { c.beginPath(); c.arc(cx + x, cy - 14, 9, 0, 7); c.fill(); } c.beginPath(); if (i === 1) c.arc(cx, cy + 30, 16, 0, 7); else c.arc(cx, cy + 10, 34, .2, Math.PI - .2); c.stroke(); }); }).t;
+  const strip = new T.Group(); strip.position.set(4.9, 1, .6); strip.rotation.y = -.16; gF.add(strip); box(strip, 2.9, 8.2, .16, W.ink, 0, 0, -.1); skrin(strip, 2.7, 7.92, muka, 0, .14, .02); gerak.push(t => { strip.rotation.z = Math.sin(t * 1.3) * .035; });
+
+  // Bilik server: tiga rak dengan lampu berkelip
+  const led = []; for (let r = 0; r < 3; r++) { const x = (r - 1) * 4.6, tg = [8.6, 10.2, 7.6][r]; box(gR, 4, tg, 3.4, W.ink, x, .3, -1.8); for (let y = 1; y < tg - .9; y += 1.25) { box(gR, 3.5, .95, .2, r === 1 ? W.biru : '#4a3b34', x, y, -.1); box(gR, 1.4, .16, .1, '#cfe0fb', x + .8, y + .4, .03); for (let k = 0; k < 3; k++) led.push([x - 1.4 + k * .4, y + .47, .06]); } }
+  const lp = new T.InstancedMesh(new T.BoxGeometry(.22, .22, .1), new T.MeshBasicMaterial(), led.length), wn = ['#ffe04a', '#ff6a3d', '#ffffff', '#33241d'].map(c => new T.Color(c)); led.forEach((q, i) => { d0.rotation.set(0, 0, 0); d0.position.set(...q); d0.updateMatrix(); lp.setMatrixAt(i, d0.matrix); lp.setColorAt(i, wn[i % 4]); }); gR.add(lp);
+  let lt = 0; gerak.push((t, dt, i) => { if (HENTIAN[i][0] === 'vps' && (lt += dt) > .16) { lt = 0; for (let k = 0; k < 9; k++) lp.setColorAt(Math.floor(Math.random() * led.length), wn[Math.floor(Math.random() * 4)]); lp.instanceColor.needsUpdate = true; } });
+  const awan = new T.Group(); awan.position.set(4.6, 11, -1.6); gR.add(awan); for (const [x, y, r] of [[-1.3, 0, .9], [0, .45, 1.3], [1.4, 0, 1]]) add(awan, new T.SphereGeometry(r, 18, 14), W.putih, x, y, 0); gerak.push(t => { awan.position.y = 11 + Math.sin(t * 1.2) * .35; });
+
   // Makmal: papan catur, kuda dan bidak
   for (let x = 0; x < 6; x++) for (let z = 0; z < 5; z++) box(gM, 2, .5, 2, (x + z) % 2 ? W.ink : W.putih, x * 2 - 5, .3, z * 2 - 4.6);
   const bidak = (x, z, c, k = 1) => { const b = new T.Group(); b.position.set(x, .8, z); b.scale.setScalar(k); gM.add(b); cyl(b, .8, .95, .5, c, 0, 0, 0); cyl(b, .32, .68, 1.7, c, 0, .5, 0); cyl(b, .6, .6, .18, c, 0, 2.1, 0); add(b, new T.SphereGeometry(.6, 18, 14), c, 0, 2.75, 0); return b; };
@@ -147,7 +151,7 @@ async function mula() {
   const roda = []; for (const x of [-1.35, 1.4]) for (const z of [-.95, .95]) { const r = new T.Group(); r.position.set(x, .44, z); kereta.add(r); const w = cyl(r, .44, .44, .32, W.ink, 0, -.16, 0, 18), v = cyl(r, .22, .22, .34, '#e6ddd6', 0, -.17, 0, 10); void w; void v; const p = new T.Group(); p.position.copy(r.position); kereta.add(p); r.position.set(0, 0, 0); r.rotation.x = Math.PI / 2; p.add(r); roda.push(p); }
 
   // kon yang boleh dilanggar
-  const kon = []; for (let i = 0; i < 24; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .045, r = JALAN + [-3.7, 3.6][Math.floor(i / 3) % 2], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
+  const kon = []; for (let i = 0; i < 27; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .045, r = JALAN + [-3.7, 3.6][Math.floor(i / 3) % 2], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
   let jatuh = 0;
 
   // ---- keadaan
@@ -187,6 +191,16 @@ async function mula() {
   let ac; function hon() { try { ac ??= new AudioContext(); ac.resume(); const g = ac.createGain(), t = ac.currentTime; g.connect(ac.destination); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .28); g.gain.linearRampToValueAtTime(0, t + .36); for (const f of [392, 494]) { const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + .4); } } catch { /* tiada audio */ } lonjak = 1; }
   let lonjak = 0; $('hon').onclick = hon;
 
+  // ---- lagu latar: browser hanya benarkan bunyi selepas sentuhan pertama
+  const lagu = new Audio('lagu.mp3'); lagu.loop = true; lagu.volume = .35; lagu.preload = 'none';
+  let mahu = true; try { mahu = localStorage.lagu !== 'tutup'; } catch { /* tiada storan */ }
+  const papar = () => { $('lagu').setAttribute('aria-pressed', !lagu.paused); $('lagu').textContent = lagu.paused ? 'Lagu' : 'Senyap'; }; lagu.onplay = lagu.onpause = papar;
+  const pasang = () => { if (mahu && lagu.paused && !document.hidden) lagu.play().catch(() => {}); };
+  const mulaLagu = e => { if (!e.target.closest?.('#lagu')) pasang(); if (!lagu.paused || !mahu) for (const n of ['pointerup', 'keydown']) removeEventListener(n, mulaLagu); };
+  for (const n of ['pointerup', 'keydown']) addEventListener(n, mulaLagu);
+  $('lagu').onclick = () => { mahu = lagu.paused; try { localStorage.lagu = mahu ? 'buka' : 'tutup'; } catch { /* tiada storan */ } mahu ? pasang() : lagu.pause(); };
+  let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); } else if (sedang) pasang(); });
+
   // ---- kamera
   let sempit = false, geserX = 0, geserY = 0, camSiap = false; const cp = new T.Vector3(), ct = new T.Vector3(), cl = new T.Vector3();
   function saiz() { const w = innerWidth, h = innerHeight; sempit = w <= 760; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < .8 ? 58 : 42; cam.updateProjectionMatrix(); }
@@ -214,10 +228,10 @@ async function mula() {
     st.v += (laju - st.v) * (1 - Math.exp(-dt * (laju > st.v ? 2.6 : 5)));
     if (st.v < .03) st.v = 0;
     st.x += Math.cos(st.h) * st.v * dt; st.z += Math.sin(st.h) * st.v * dt;
-    const r = Math.hypot(st.x, st.z), q = Math.max(16.5, Math.min(42, r)); if (q !== r) { st.x *= q / r; st.z *= q / r; }
+    const r = Math.hypot(st.x, st.z), q = Math.max(23, Math.min(49, r)); if (q !== r) { st.x *= q / r; st.z *= q / r; }
     // bila pandu sendiri: panel buka apabila berhenti depan hentian, tutup bila pergi
     const i = dekat(), jarak = Math.abs(wrap(sudut(i) - Math.atan2(st.z, st.x))) * JALAN, tutup = $('papan').classList.contains('tutup');
-    if (st.ke === null) { if (tutup && jarak < 6 && st.v < 7 && r > 26) tunjuk(i); else if (!tutup && (i !== st.di || jarak > 8.5)) sorok(); }
+    if (st.ke === null) { if (tutup && jarak < 6 && st.v < 7 && r > 33) tunjuk(i); else if (!tutup && (i !== st.di || jarak > 8.5)) sorok(); }
     kereta.position.set(st.x, 0, st.z); kereta.rotation.y = -st.h; lonjak *= Math.exp(-dt * 6);
     badan.rotation.x = st.pusing * Math.min(1, st.v / 14) * .07; badan.position.y = lonjak * .35 + Math.sin(performance.now() / 45) * .012; badan.rotation.z = (laju - st.v) * .003;
     roda.forEach((p, k) => { p.children[0].rotation.y -= st.v * dt / .44; if (k > 1) p.rotation.y = -st.pusing * .4; });
@@ -230,6 +244,6 @@ async function mula() {
   const tick = (dt, t) => { pandu(dt); gerak.forEach(f => f(t, dt, dekat())); kamera(dt); };
   let akhir = 0, masa = 0; const jalan = now => { const dt = Math.min(.05, (now - akhir) / 1000 || .016); akhir = now; if (!tenang) masa += dt; tick(dt, masa); gl.render(scene, cam); };
   function mod(p) { root.classList.toggle('pandu', p); if (p) { saiz(); scrollTo(0, 0); } gl.setAnimationLoop(p ? jalan : null); }
-  $('kesenarai').onclick = () => mod(false); $('kepekan').onclick = () => mod(true);
+  $('kesenarai').onclick = () => { lagu.pause(); mod(false); }; $('kepekan').onclick = () => { mod(true); pasang(); };
   root.classList.add('adapekan'); tunjuk(0); mod(true);
 }

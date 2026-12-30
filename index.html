@@ -61,23 +61,23 @@ footer{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:56px}footer a{min-hei
 #foto .kabus{position:absolute;left:-60%;width:220%;height:26%;background:url(besi/kabus.webp) 0 0/50% 100% repeat-x;animation:hanyut 46s linear infinite;opacity:.55}
 #foto .kabus+.kabus{animation-duration:29s;animation-direction:reverse;opacity:.4}
 @keyframes hanyut{to{transform:translateX(-50%)}}
-#adegan{position:absolute;top:0;left:50%;width:calc(var(--u)*12);height:calc(var(--u)*8.44);margin-left:calc(var(--u)*-6);-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+#adegan{position:absolute;top:0;left:50%;width:calc(var(--u)*12);height:calc(var(--u)*8.44);margin-left:calc(var(--u)*-6)}
+.luas #adegan{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
 #adegan>picture>img{position:absolute;top:0;height:100%;width:100%}
-#petak{position:absolute;left:calc(var(--u)*4.33);top:calc(var(--u)*2.055);width:calc(var(--u)*3.34);height:calc(var(--u)*2.27);overflow:hidden;background:#000}
-.isi{position:absolute;inset:-1.5%;visibility:hidden;transform:translate(var(--px,0),var(--py,0))}.isi.ada{visibility:visible}
+@media(max-aspect-ratio:59/100){#lekat #adegan{--g:3.5;width:calc(var(--u)*5);margin-left:calc(var(--u)*-2.5)}#foto b{mix-blend-mode:normal;opacity:calc(var(--k,.6)*.8)}#foto .kabus+.kabus{display:none}}
+#petak{position:absolute;left:calc(var(--u)*(4.33 - var(--g,0)));top:calc(var(--u)*2.055);width:calc(var(--u)*3.34);height:calc(var(--u)*2.27);overflow:hidden;background:#000}
+.isi{position:absolute;inset:-1.5%;visibility:hidden}.isi.ada{visibility:visible}
 .isi .latar{position:absolute;inset:0;width:100%;height:100%}
 .isi .media,.isi .kaca{position:absolute;left:7.9%;top:16.6%;width:84.2%;height:69.2%;object-fit:cover}
-.isi .media{filter:brightness(.92) saturate(.95)}.isi .kaca{background:linear-gradient(115deg,#fff2,#fff0 32%),radial-gradient(120% 120% at 50% 20%,#0000 55%,#0008);box-shadow:inset 0 0 calc(var(--u)*.09) #000c}
-.daun{position:absolute;top:0;bottom:0;width:50.1%;background:url(besi/tutup.webp) 0 0/200% 100%;left:0;transform:translateX(calc(var(--buka,0)*-101%));box-shadow:0 0 30px #000}.daun+.daun{left:auto;right:0;background-position:100% 0;transform:translateX(calc(var(--buka,0)*101%))}
+.isi .kaca{background:linear-gradient(115deg,#fff2,#fff0 32%),radial-gradient(120% 120% at 50% 20%,#0000 55%,#0008);box-shadow:inset 0 0 calc(var(--u)*.09) #000c}
+.daun{position:absolute;top:0;bottom:0;width:50.1%;background:url(besi/tutup.webp) 0 0/200% 100%;left:0;will-change:transform}.daun+.daun{left:auto;right:0;background-position:100% 0}
 #petak::after{content:"";position:absolute;inset:0;box-shadow:inset 0 calc(var(--u)*.05) calc(var(--u)*.2) #000b;pointer-events:none}
-#dail{position:absolute;left:calc(var(--u)*3.24);top:calc(var(--u)*4.88);width:calc(var(--u)*5.52);height:calc(var(--u)*3.56);overflow:hidden;cursor:grab;touch-action:none}#dail:active{cursor:grabbing}
-#dail>.gigi{position:absolute;inset:0;width:100%;height:100%;opacity:0}#dail>.gigi:first-child{opacity:1}
-#muka{position:absolute;left:50%;top:calc(var(--u)*2.869);width:calc(var(--u)*4.706);aspect-ratio:1;translate:-50% -50%;-webkit-mask:radial-gradient(circle at 50% 4%,#000 34%,#0006 66%,#0002);mask:radial-gradient(circle at 50% 4%,#000 34%,#0006 66%,#0002);pointer-events:none}
-#nombor svg{width:100%;height:100%;overflow:visible;will-change:transform}#nombor path{stroke:#dfd0a6}#nombor text{fill:#dfd0a6;font:400 40px Federo,serif;text-anchor:middle}
-#pintu{visibility:hidden;opacity:0}#pintu>*{position:absolute;top:0;left:50%;width:calc(var(--u)*6);height:calc(var(--u)*8.44);margin-left:calc(var(--u)*-3);object-fit:fill;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+#dail{position:absolute;left:calc(var(--u)*(3.24 - var(--g,0)));top:calc(var(--u)*4.88);width:calc(var(--u)*5.52);height:calc(var(--u)*3.56);overflow:hidden;cursor:grab;touch-action:none}#dail:active{cursor:grabbing}
+#roda{width:100%;height:100%;display:block}#nombor{position:absolute;left:calc(var(--u)*.407);top:calc(var(--u)*.516);width:calc(var(--u)*4.706);height:calc(var(--u)*4.706);will-change:transform}
+#dail canvas{pointer-events:none}#dail::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#04090c00 38%,#04090c99 78%);pointer-events:none}
+#pintu{visibility:hidden;opacity:0}#pintu>*{position:absolute;top:0;left:50%;width:calc(var(--u)*6);height:calc(var(--u)*8.44);margin-left:calc(var(--u)*-3);object-fit:fill}.luas #pintu>*{-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
 #pintu>img{opacity:0;transition:opacity .35s}#pintu.siap>img{opacity:1}
-#suluh{position:absolute;inset:-60%;background:radial-gradient(circle at 50% 50%,#0000 7%,#03080a20 14%,#03080a68 28%);pointer-events:none;will-change:transform}
-.lebar #suluh{background:radial-gradient(circle at 50% 50%,#0000 8%,#03080a20 16%,#03080a58 31%)}
+#suluh{position:absolute;left:-60%;top:-60%;width:220%;height:220%;pointer-events:none;will-change:transform}
 #bayang{position:absolute;inset:0;background:linear-gradient(#040a0dd0,#040a0d70 18%,#040a0d00 36%),linear-gradient(#0000 84%,#040a0dc0);pointer-events:none}
 #ui{position:absolute;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}#ui>*{position:absolute}#ui a,#lagu{pointer-events:auto}
 #nama{left:max(18px,2.4vw);top:16px;font:400 21px/1.3 Federo,serif}
@@ -102,9 +102,9 @@ footer{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:56px}footer a{min-hei
 
 <div id="jalanraya"><div id="lekat">
 <div class="babak" id="babak0" aria-hidden="true"><div id="foto"><img src="besi/paris.webp" alt="" fetchpriority="high"><b style="left:20.7%;top:68.6%;width:26%;aspect-ratio:1;--k:.4"></b><b style="left:85%;top:67.200%;width:32%;aspect-ratio:1;--k:.45"></b><b style="left:51.600%;top:82%;width:30%;aspect-ratio:1"></b><b style="left:65.200%;top:81.900%;width:30%;aspect-ratio:1"></b><div class="kabus" style="top:60%"></div><div class="kabus" style="top:71%"></div></div></div>
-<div class="babak" id="peti" aria-hidden="true"><div id="adegan"><picture><img src="besi/panel.webp" alt="" draggable="false"></picture><div id="petak"><i class="daun"></i><i class="daun"></i></div><div id="dail"><div id="muka"><div id="nombor"></div></div></div></div></div>
+<div class="babak" id="peti" aria-hidden="true"><div id="adegan"><picture><source media="(max-aspect-ratio:59/100)" srcset="besi/panel-telefon.webp"><img src="besi/panel.webp" alt="" draggable="false"></picture><div id="petak"><i class="daun"></i><i class="daun"></i></div><div id="dail"><canvas id="roda"></canvas><canvas id="nombor"></canvas></div></div></div>
 <div class="babak" id="pintu" aria-hidden="true"><video id="pintuvid" src="besi/pintu.mp4" muted playsinline preload="none"></video><img src="besi/buka-akhir.webp" alt="" loading="lazy"></div>
-<div id="suluh"></div><div id="bayang"></div>
+<canvas id="suluh" width="8" height="8"></canvas><div id="bayang"></div>
 <div id="ui"><b id="nama">Muhd Naqib Danial</b><button id="lagu" aria-pressed="false" aria-label="Lagu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><section id="papan" aria-live="polite"></section><p id="cara">Scroll untuk pusing dail</p></div></div></div>
 <div id="senarai"><header class="hero band"><div class="in">
 <nav aria-label="Utama"><a href="#atas">Muhd Naqib Danial</a><a href="#kerja">Kerja</a><a href="#hubungi">Hubungi</a></nav>
@@ -166,6 +166,6 @@ const isi=(id,a,f)=>document.getElementById(id).innerHTML=a.map(f).join('');
 isi('vid',[['menari','4HWgy0NyXdE','Wabak menari 1518'],['molases','3qyw0mK39Lk','Tsunami sirap gula Boston'],['karansebes','rbbbT1xr_3w','Tentera yang berperang sesama sendiri'],['emu','jaOoqCAc5kM','The Great Emu War'],['babi','Izekxp8dcu8','Perang gara-gara seekor babi']],
 ([n,v,t])=>`<a href="https://www.youtube.com/watch?v=${v}"><img src="img/video-${n}.jpg" alt="" width="800" height="450" loading="lazy">${t}</a>`);
 }</script>
-<script type="module" src="besi.js"></script>
+<script type="module" src="besi.js?v=2"></script>
 </body>
 </html>

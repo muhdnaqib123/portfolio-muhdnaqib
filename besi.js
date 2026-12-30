@@ -29,14 +29,22 @@ const isi = ISI.map((q, i) => {
   }
   petak.insertBefore(d, petak.querySelector('.daun')); return d;
 });
-const klip = petak.querySelector('video'), gigi = Array.from({ length: 12 }, (_, i) => { const o = gambar(`besi/dail-${String(i).padStart(2, '0')}.webp`, 'gigi', i > 0); dail.insertBefore(o, $('muka')); return o; });
-{ // nombor dail: 100 tanda, 0 hingga 9
-  let s = ''; for (let i = 0; i < 100; i++) { const b = i % 10 ? i % 5 ? 9 : 15 : 21, t = i % 10 ? 1.3 : 2.4; s += `<path d="M0-221v${b}" stroke-width="${t}" transform="rotate(${i * 3.6})"/>`; if (i % 10 === 0) s += `<text y="-165" transform="rotate(${i * 3.6})">${i / 10}</text>`; }
-  $('nombor').innerHTML = `<svg viewBox="-228 -228 456 456">${s}</svg>`;
+const klip = petak.querySelector('video');
+// ---- dail: satu kanvas. Gear ialah 12 gambar Blender (setiap 0.5 darjah); nombor dilukis sekali, kemudian GPU hanya memusingkannya.
+const roda = $('roda'), rx = roda.getContext('2d', { alpha: false }), nom = $('nombor'), gigi = []; let rAkhir = null;
+const muatGigi = i => { if (gigi[i]) return; const o = gigi[i] = new Image(); o.src = `besi/dail-${String(i).padStart(2, '0')}.webp`; o.decode().then(() => { o.sedia = true; rAkhir = null; }).catch(() => {}); };
+muatGigi(0);
+function saizRoda() {
+  const lebar = Math.min(1104, Math.round(dail.clientWidth * Math.min(devicePixelRatio || 1, 2))); if (!lebar) return; roda.width = lebar; roda.height = Math.round(lebar * 3.56 / 5.52); rAkhir = null;
+  const D = nom.width = nom.height = Math.ceil(4.706 / 5.52 * lebar), c = nom.getContext('2d'), s = D / 456; c.translate(D / 2, D / 2); c.scale(s, s); c.strokeStyle = c.fillStyle = '#dfd0a6'; c.font = '400 40px Federo,serif'; c.textAlign = 'center';
+  for (let i = 0; i < 100; i++) { c.save(); c.rotate(i * Math.PI / 50); c.lineWidth = i % 10 ? 1.3 : 2.4; c.beginPath(); c.moveTo(0, -221); c.lineTo(0, -221 + (i % 10 ? i % 5 ? 9 : 15 : 21)); c.stroke(); if (i % 10 === 0) c.fillText(i / 10, 0, -165); c.restore(); }
 }
-const cakera = $('nombor').firstChild;
+function lukisRoda(k, sudut) {
+  nom.style.transform = `rotate(${-sudut.toFixed(2)}deg)`; const g = gigi[k]?.sedia ? gigi[k] : gigi[0]; if (g?.sedia && g !== rAkhir) { rAkhir = g; rx.drawImage(g, 0, 0, roda.width, roda.height); }
+}
+document.fonts?.load('40px Federo', '0123456789').then(saizRoda).catch(() => {});
 const muat = o => o.querySelectorAll?.('[data-src]').forEach(g => { g.src = g.dataset.src; delete g.dataset.src; });
-const muatSemua = () => muat(document); if (document.readyState === 'complete') setTimeout(muatSemua, 300); else addEventListener('load', () => setTimeout(muatSemua, 300));
+const muatSemua = () => { muat(document); for (let i = 1; i < 12; i++) muatGigi(i); }; if (document.readyState === 'complete') setTimeout(muatSemua, 300); else addEventListener('load', () => setTimeout(muatSemua, 300));
 
 function buatIsi(i) {
   const [tajuk, ayat, ...pautan] = TEKS[i], a = document.createElement(i ? 'h2' : 'h1'), b = document.createElement('p'), c = document.createElement('div'); a.textContent = tajuk; b.textContent = ayat; c.className = 'pautan';
@@ -51,17 +59,19 @@ function saiz() {
   w = lekat.clientWidth || 1; h = lekat.clientHeight || 1; raya.style.height = `${h * N}px`;
   u = Math.max(Math.min(w / 3.9, $('ui').clientHeight / 6.65), h / 8.44); lekat.style.setProperty('--u', `${u}px`);
   const lebar = w / h > .9, L = lebar ? Math.max(w * .6, h * .62) : Math.max(w, h * 9 / 16), T = L * 16 / 9, f = $('foto').style; lekat.classList.toggle('lebar', lebar);
+  lekat.classList.toggle('luas', w / u > 4); saizRoda(); saizSuluh(lebar);
   f.width = `${L}px`; f.height = `${T}px`; f.left = lebar ? `${w - L}px` : `${(w - L) / 2}px`; f.top = `${lebar ? h - T * .985 : h - T}px`;
 }
 
 // ---- satu gerakan scroll = satu hentian. Nombor N ialah bahagian biasa selepas peti besi.
+let maya = null; // semasa bergerak antara hentian, halaman tidak discroll setiap frame: kedudukan maya sahaja yang berubah
 let anim = 0, kini = 0, tahan = false, alat = '', masaRoda = 0, besarRoda = 0, sentuh = null, tunda = 0, luar = -999, seret = 0;
 const kekal = y => scrollTo({ top: y, behavior: 'instant' }), diMana = () => scrollY >= N * h - 2 ? N : Math.round(scrollY / h);
 function pergi(i) {
-  i = had(i, 0, N); kini = i; const dari = scrollY, ke = i * h; cancelAnimationFrame(anim); anim = 0;
+  i = had(i, 0, N); const dari = maya ?? scrollY, ke = i * h; kini = i; cancelAnimationFrame(anim); anim = 0; maya = null;
   if (tenang || Math.abs(ke - dari) < 2) return kekal(ke);
-  const mula = performance.now(), lama = 1150;
-  const langkah = now => { const t = had((now - mula) / lama, 0, 1); kekal(dari + (kini * h - dari) * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)); anim = t < 1 ? requestAnimationFrame(langkah) : 0; if (!anim) luar = performance.now(); };
+  const mula = performance.now(), lama = 950, dalam = Math.max(ke, dari) <= AKHIR * h + 1; if (dalam) { maya = dari; kekal(ke); }
+  const langkah = now => { const t = had((now - mula) / lama, 0, 1); const y = dari + (kini * h - dari) * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2); if (dalam) maya = t < 1 ? y : null; else kekal(y); anim = t < 1 ? requestAnimationFrame(langkah) : 0; if (!anim) luar = performance.now(); };
   anim = requestAnimationFrame(langkah);
 }
 const milik = arah => anim || diMana() < N || (arah < 0 && scrollY <= N * h + 2);
@@ -126,14 +136,20 @@ function bukaPintu(ya) {
 
 // ---- lampu suluh ikut jari atau tetikus; merayau sendiri bila dibiarkan
 const sl = { x: .5, y: .4, tx: .5, ty: .4, t: -9e9 };
+// gradien licin, jadi cukup kanvas kecil yang diregang: satu tekstur kecil, bukan lapisan sebesar beberapa skrin
+function saizSuluh(lebar) {
+  const c = $('suluh'), a = c.width = 128, b = c.height = Math.round(128 * h / w), x = c.getContext('2d'), R = Math.hypot(a, b) / 2, g = x.createRadialGradient(0, 0, 0, 0, 0, R * Math.SQRT2), [p, q, r] = lebar ? [.08, .16, .31] : [.07, .14, .28];
+  g.addColorStop(p, '#03080a00'); g.addColorStop(q, '#03080a20'); g.addColorStop(r, lebar ? '#03080a58' : '#03080a68'); x.translate(a / 2, b / 2); x.scale(a / 2 / R * Math.SQRT2, b / 2 / R * Math.SQRT2); x.fillStyle = g; x.fillRect(-R, -R, 2 * R, 2 * R);
+}
 function suluhKe(x, y) { sl.tx = x / w; sl.ty = y / h; sl.t = performance.now(); }
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') suluhKe(e.clientX, e.clientY); });
 
+const daun = petak.querySelectorAll('.daun'); let bukaDulu = -1;
 let A = 0, vA = 0, tik = 0, adaIsi = 0, lama = 0, nyala = 1, tiba = 0;
 function lukis(now) {
   requestAnimationFrame(lukis); const dt = Math.min(.05, (now - lama) / 1000 || .016); lama = now;
-  if (scrollY > N * h + 4) { if (!klip.paused) klip.pause(); return; }
-  const p = had(scrollY / h, 0, AKHIR), dekat = Math.round(p), jauh = Math.abs(p - dekat);
+  if (maya === null && scrollY > N * h + 4) { if (!klip.paused) klip.pause(); return; }
+  const p = had((maya ?? scrollY) / h, 0, AKHIR), dekat = Math.round(p), jauh = Math.abs(p - dekat);
   // teks
   if (jauh < .16) { tunjuk(dekat); papan.classList.remove('tutup'); } else papan.classList.add('tutup');
   $('cara').classList.toggle('tutup', p > .1);
@@ -146,19 +162,19 @@ function lukis(now) {
   const mau = 396 * had(p, 0, AKHIR - 1) + (tenang ? 0 : seret * -1);
   if (tenang) A = mau; else { const n = 3, d = dt / n; for (let i = 0; i < n; i++) { vA += ((mau - A) * 420 - vA * 30) * d; A += vA * d; } if (Math.abs(mau - A) > 220) { A = mau; vA = 0; } }
   if (masuk > 0 && keluar < 1) {
-    cakera.style.transform = `rotate(${-A}deg)`; const k = Math.floor(((A % 6) + 6) % 6 / .5) % 12; gigi.forEach((o, i) => { o.style.opacity = i === 0 || i === k ? 1 : 0; });
+    lukisRoda(Math.floor(((A % 6) + 6) % 6 / .5) % 12, A);
     const petikan = Math.floor(A / 36); if (petikan !== tik) { tik = petikan; bunyi('klik', .10, 1.25); }
   }
   // tutup besi terbuka hanya bila dail berhenti pada nombor
   const f = p < 1 ? 1 - p : p > AKHIR - 1 ? 0 : jauh, buka = licin((.20 - f) / .17), n = had(dekat, 1, AKHIR - 1); if (n !== adaIsi) { adaIsi = n; isi.forEach((d, i) => { if (d) d.classList.toggle('ada', i === n); }); muat(isi[n]); if (isi[n + 1]) muat(isi[n + 1]); }
-  petak.style.setProperty('--buka', buka); if (buka > .98 && tiba !== n) { tiba = n; bunyi('klik', .5, .8); } else if (buka < .5) tiba = 0;
+  if (buka !== bukaDulu) { bukaDulu = buka; daun[0].style.transform = `translateX(${-101 * buka}%)`; daun[1].style.transform = `translateX(${101 * buka}%)`; } if (buka > .98 && tiba !== n) { tiba = n; bunyi('klik', .5, .8); } else if (buka < .5) tiba = 0;
   const main = n === 2 && buka > .3 && keluar < .5; if (Math.abs(p - 2) < 1.3 && !klip.src) { klip.src = klip.dataset.video; } if (main && klip.paused && !tenang && !document.hidden) klip.play().catch(() => {}); else if (!main && !klip.paused) klip.pause();
   // cahaya
   if (!tenang) {
     if (now - sl.t > 2600) { sl.tx = .5 + Math.sin(now / 2300) * .30; sl.ty = .42 + Math.sin(now / 1700 + 1) * .17; }
     const k = 1 - Math.exp(-dt * 5); sl.x += (sl.tx - sl.x) * k; sl.y += (sl.ty - sl.y) * k;
-    $('suluh').style.transform = `translate3d(${(sl.x - .5) * w}px,${(sl.y - .5) * h}px,0)`; petak.style.setProperty('--px', `${(.5 - sl.x) * u * .07}px`); petak.style.setProperty('--py', `${(.42 - sl.y) * u * .07}px`);
-    if (Math.random() < dt * 1.3) nyala = .55 + Math.random() * .2; nyala += (1 - nyala) * Math.min(1, dt * 9); $('foto').style.setProperty('--nyala', nyala);
+    $('suluh').style.transform = `translate3d(${(sl.x - .5) * w}px,${(sl.y - .5) * h}px,0)`;
+    if (Math.random() < dt * 1.3) nyala = .55 + Math.random() * .2; nyala += (1 - nyala) * Math.min(1, dt * 9); if (p < 1 && lekat.classList.contains('lebar')) $('foto').style.setProperty('--nyala', nyala);
   }
 }
 new ResizeObserver(() => { const i = kini; saiz(); if (i < N && !anim) kekal(i * h); }).observe(lekat);

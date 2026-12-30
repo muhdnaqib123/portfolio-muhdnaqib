@@ -171,7 +171,7 @@ async function mula() {
 
   // ---- kamera
   let sempit = false, geserX = 0, geserY = 0, camSiap = false, w = 1, h = 1; const cp = new T.Vector3(), ct = new T.Vector3(), cl = new T.Vector3();
-  function saiz() { w = lekat.clientWidth || 1; h = lekat.clientHeight || 1; sempit = w <= 760; raya.style.height = `${h * (1 + (N - 1) * 1.05)}px`; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < .8 ? 58 : 42; cam.updateProjectionMatrix(); }
+  function saiz() { w = lekat.clientWidth || 1; h = lekat.clientHeight || 1; sempit = w <= 760; raya.style.height = `${h * N}px`; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < .8 ? 58 : 42; cam.updateProjectionMatrix(); }
   function kamera(dt) {
     const c = Math.cos(st.a), s = Math.sin(st.a), jauh = cam.aspect < .8 ? 25 : 22, rc = JALAN - jauh; // memandang ke luar, jadi hentian sentiasa menghadap pelawat
     cp.set(c * rc, cam.aspect < .8 ? 14 : 11.5, s * rc); ct.set(c * (JALAN + 9), 4, s * (JALAN + 9));
@@ -182,9 +182,49 @@ async function mula() {
   }
 
   function bacaScroll() {
-    const p = Math.max(0, Math.min(1, -raya.getBoundingClientRect().top / Math.max(1, raya.offsetHeight - h))) * (N - 1), i = Math.min(N - 2, Math.floor(p)), f = Math.max(0, Math.min(1, (p - i - .27) / .46));
-    st.p = p; st.mau = sudut(i + f * f * (3 - 2 * f)); // kereta berhenti sekejap di setiap hentian
+    const p = Math.max(0, Math.min(N - 1, scrollY / h));
+    st.p = p; st.mau = sudut(p);
   }
+
+  // ---- satu gerakan scroll = satu hentian. Nombor N ialah bahagian biasa selepas jalan raya, yang discroll seperti biasa.
+  let anim = 0, kini = 0, tahan = false, alat = '', masaRoda = 0, besarRoda = 0, sentuh = null, tunda = 0;
+  const kekal = y => scrollTo({ top: y, behavior: 'instant' }), diMana = () => scrollY >= N * h - 2 ? N : Math.round(scrollY / h);
+  function pergi(i) {
+    i = Math.max(0, Math.min(N, i)); kini = i; const dari = scrollY, ke = i * h; cancelAnimationFrame(anim); anim = 0;
+    if (tenang || Math.abs(ke - dari) < 2) return kekal(ke);
+    const mula = performance.now(), lama = 950;
+    const langkah = now => { const t = Math.max(0, Math.min(1, (now - mula) / lama)); kekal(dari + (kini * h - dari) * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)); anim = t < 1 ? requestAnimationFrame(langkah) : 0; };
+    anim = requestAnimationFrame(langkah);
+  }
+  // benar jika gerakan ini milik jalan raya; di bawah, hanya scroll ke atas dari sempadan
+  const milik = arah => anim || diMana() < N || (arah < 0 && scrollY <= N * h + 2);
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !e.deltaY) return; alat = 'roda';
+    const now = e.timeStamp, besar = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), rehat = now - masaRoda > 200, kuat = besar > besarRoda * 1.6 + 12; masaRoda = now; besarRoda = besar;
+    if (rehat) tahan = false;
+    if (tahan || milik(Math.sign(e.deltaY))) e.preventDefault(); else return;
+    if (anim || (tahan && !kuat)) return; // ekor momentum trackpad tidak dikira sebagai gerakan baru
+    tahan = true; pergi(diMana() + Math.sign(e.deltaY));
+  }, { passive: false });
+  addEventListener('touchstart', e => { alat = 'jari'; sentuh = e.touches.length === 1 ? { y: e.touches[0].clientY, mod: '' } : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!sentuh || e.touches.length > 1) return;
+    const d = sentuh.y - e.touches[0].clientY; if (!sentuh.mod && d) sentuh.mod = milik(Math.sign(d)) && !(diMana() === 0 && d < 0 && !anim) ? 'langkah' : 'biasa';
+    if (sentuh.mod !== 'langkah') return; if (e.cancelable) e.preventDefault();
+    if (!sentuh.siap && !anim && Math.abs(d) > 18) { sentuh.siap = true; pergi(diMana() + Math.sign(d)); }
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const lagi = e.target.closest?.('a,button,summary'), arah = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': lagi ? 0 : e.shiftKey ? -1 : 1 }[e.key]; alat = 'kekunci';
+    if (e.key === 'Home') { e.preventDefault(); return pergi(0); }
+    if (arah && milik(arah)) { e.preventDefault(); if (!anim && !e.repeat) pergi(diMana() + arah); }
+  });
+  addEventListener('mousedown', () => { alat = 'tetikus'; });
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pergi(0); }));
+  addEventListener('scroll', () => {
+    if (anim) return;
+    if (kini === N && scrollY < N * h - 2 && (alat === 'jari' || alat === 'roda')) return kekal(N * h); // momentum dari bawah berhenti di sempadan
+    clearTimeout(tunda); tunda = setTimeout(() => { if (anim) return; const i = diMana(); if (i < N && Math.abs(scrollY - i * h) > 2) pergi(i); else kini = i; }, 160);
+  }, { passive: true });
 
   function pandu(dt) {
     bacaScroll();
@@ -216,7 +256,8 @@ async function mula() {
   let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); } else if (sedang) pasang(); });
 
   let akhir = 0, masa = 0; const jalan = now => { const dt = Math.min(.05, (now - akhir) / 1000 || .016); akhir = now; if (!tenang) masa += dt; pandu(dt); gerak.forEach(f => f(masa, dt, dekat())); kamera(dt); gl.render(scene, cam); };
-  root.classList.add('pandu'); saiz(); new ResizeObserver(saiz).observe(lekat);
+  root.classList.add('pandu'); saiz(); kini = diMana();
+  new ResizeObserver(() => { const di = kini; saiz(); if (di < N && !anim) kekal(di * h); }).observe(lekat); // putar phone: kekal di hentian yang sama
   bacaScroll(); st.a = st.mau; // buka semula di tengah halaman: kereta terus di situ
   new IntersectionObserver(e => gl.setAnimationLoop(e.at(-1).isIntersecting ? jalan : null)).observe(lekat);
 }

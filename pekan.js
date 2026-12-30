@@ -12,7 +12,7 @@ const TEKS = {
   video: ['Video animasi yang dibuat dengan code', 'Kisah benar yang pelik, dalam Bahasa Melayu dan Inggeris.', ['Tengok semua video', '#s-video']],
   portal: ['Portal API: satu key, 19 model AI', 'Bayar DuitNow QR atau FPX, dan key terus aktif dalam beberapa saat.', ['Buka portal', 'https://portal.muhdnaqib.my.id']],
   autopost: ['Autoposting: siap sekali, terbit sendiri', 'YouTube, TikTok, Facebook, Instagram dan Threads, ikut jadual.', ['Tengok @postmudahbot', 'https://www.threads.com/@postmudahbot']],
-  elevenlabs: ['Contributor suara di ElevenLabs', 'Lagu yang awak dengar sekarang pun dijana di situ.', ['Dengar suara saya', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
+  elevenlabs: ['Contributor suara di ElevenLabs', 'Suara saya ada dalam galeri suara AI mereka. Cuba dengar.', ['Dengar suara saya', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
   booth: ['Photobooth: tiga snap jadi satu Polaroid', 'Dua orang boleh tekan shutter serentak dari tempat berbeza.', ['Buka booth', 'https://booth.binadigital.my']],
   vps: ['Bilik server: semua atas satu VPS', 'Bot, portal, app dan backup. Dari kod sampai bil, saya urus sendiri.', ['Tengok susunannya', '#s-vps']],
   makmal: ['Makmal: benda yang saya cuba-cuba', 'Enjin catur 4 KB, automasi borang dan kawalan telefon jarak jauh.', ['Tengok eksperimen', '#s-makmal']],

@@ -94,7 +94,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .model{display:flex;flex-wrap:wrap;gap:10px}.model span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700}
 /* pekan: scroll memandu kereta; tinggi #jalanraya ditetapkan oleh pekan.js */
 #jalanraya{display:none;background:#ff9a3d}
-.pandu #jalanraya{display:block}.pandu .dalam{display:none}
+.pandu #jalanraya{display:block}.pandu .hero{display:none}
 #lekat{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 #pekan{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 #ui{position:absolute;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}
@@ -102,22 +102,27 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 #nama{left:max(18px,2.4vw);top:18px;font-stretch:125%;font-weight:850;font-size:19px}
 #lagu{right:max(10px,1.8vw);top:9px;width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
 #lagu[aria-pressed=true] .off,#lagu[aria-pressed=false] .on{display:none}
-#papan{left:max(18px,2.4vw);top:50%;transform:translateY(-50%);width:min(430px,38vw);background:#fff;border-radius:20px;padding:26px;transition:opacity .25s,translate .25s}
-#papan.tutup{opacity:0;translate:-28px 0;visibility:hidden;transition:opacity .2s,translate .2s,visibility 0s .2s}
-#papan .teks{gap:14px}#papan h1,#papan h2{font-size:clamp(25px,2.5vw,34px)}
-#papan .rm{font-size:84px}#papan .lain{grid-template-columns:minmax(0,1fr);gap:14px}#papan .btn.b{background:#ffe3bd}#papan li a{display:inline-block;padding:5px 0}
-#cara{left:50%;translate:-50% 0;bottom:22px;margin:0;font-weight:750;font-size:18px;color:#fff;transition:opacity .3s}#cara.tutup{opacity:0}
+#papan{left:0;right:0;top:64px;padding:0 20px;text-align:center}
+#papan h1,#papan h2{font-size:clamp(30px,3.7vw,54px);margin:0 auto;max-width:24em}
+#papan p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;font-weight:600;margin:10px auto 0;max-width:46em}
+#papan .pautan{position:absolute;left:0;right:0;top:calc(var(--jalan) - 64px);translate:0 -50%;display:flex;justify-content:center;gap:8px}
+#papan .pautan a{color:#fff;font-weight:750;font-size:18px;padding:11px 12px;text-underline-offset:6px;text-decoration-thickness:2px}
+#papan>*{transition:opacity .35s,transform .55s cubic-bezier(.2,1.3,.4,1)}#papan>:nth-child(2){transition-delay:.08s}#papan>:nth-child(3){transition-delay:.16s}
+#papan.tutup{visibility:hidden;transition:visibility 0s .2s}#papan.tutup>*{opacity:0;transform:translateY(-22px);transition:opacity .15s,transform .2s}#papan.tutup .pautan{transform:none}
+#yt{position:absolute;opacity:0;visibility:hidden;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 6px var(--ink)}#yt.buka{opacity:1;visibility:visible;transition:opacity .4s}
+#yt iframe{width:100%;height:100%;border:0;display:block}
+#cara{left:50%;translate:-50% 0;top:calc(var(--jalan) - 16px);line-height:1.2;margin:0;font-weight:750;font-size:18px;color:#fff;transition:opacity .3s}#cara.tutup{opacity:0}
 #cara::after{content:"";display:block;width:14px;height:14px;margin:2px auto 0;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg;animation:turun 1.1s ease-in-out infinite alternate}
 @keyframes turun{to{translate:0 7px}}
-@media(max-width:760px){#papan{left:10px;right:10px;width:auto;top:auto;bottom:74px;transform:none;padding:18px}#papan.tutup{translate:0 28px}#papan .teks{gap:10px}#papan h1,#papan h2{font-size:25px}#papan p,#papan li{line-height:1.42;font-size:16px}#papan ul:not(.pautan),#papan .kecil{display:none}#papan .pautan{gap:0}#papan .rm{font-size:66px}#papan .nombor dt{font-size:28px}#papan .nombor dd{margin:0}#papan .lain p{font-size:15px}}
-@media(max-height:760px) and (min-width:761px){#papan{padding:20px}#papan .kecil{display:none}#papan .teks{gap:10px}#papan p,#papan li{font-size:15px;line-height:1.45}}
+@media(max-width:760px){#papan{top:60px}#papan h1,#papan h2{font-size:clamp(26px,7.7vw,32px)}#papan .pautan a{font-size:17px}}
+@media(max-height:560px){#papan{top:44px}#papan h1,#papan h2{font-size:24px}#papan p{font-size:15px;margin-top:4px}#papan .pautan{top:calc(var(--jalan) - 44px)}}
 @media(prefers-reduced-motion:reduce){.eq i,#cara::after{animation:none}#papan{transition:none}}
 </style>
 </head>
 <body>
 
 
-<div id="jalanraya"><div id="lekat"><canvas id="pekan" aria-hidden="true"></canvas><div id="ui"><b id="nama">Muhd Naqib</b><button id="lagu" aria-pressed="false" aria-label="Lagu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><section id="papan" aria-live="polite"></section><p id="cara">Scroll untuk pandu</p></div></div></div>
+<div id="jalanraya"><div id="lekat"><canvas id="pekan" aria-hidden="true"></canvas><div id="yt"></div><div id="ui"><b id="nama">Muhd Naqib</b><button id="lagu" aria-pressed="false" aria-label="Lagu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><section id="papan" aria-live="polite"></section><p id="cara">Scroll untuk pandu</p></div></div></div>
 <div id="senarai"><header class="hero band dalam"><div class="in">
 <nav aria-label="Utama"><a href="#atas">Muhd Naqib</a><a href="#kerja">Kerja</a><a href="#bot">Bot</a><a href="#harga">Harga</a><a href="#hubungi">Hubungi</a></nav>
 <div class="dua" id="atas">

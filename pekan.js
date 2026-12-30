@@ -1,4 +1,4 @@
-// Pekan 3D: pandu kereta keliling jalan bulat, setiap hentian ialah satu projek.
+// Pekan 3D: scroll halaman memandu kereta keliling jalan bulat; setiap hentian ialah satu projek.
 // Teks setiap panel diambil daripada senarai biasa (id s-<nama>) dalam index.html.
 import * as T from './lib/three.module.min.js';
 
@@ -151,99 +151,72 @@ async function mula() {
   const roda = []; for (const x of [-1.35, 1.4]) for (const z of [-.95, .95]) { const r = new T.Group(); r.position.set(x, .44, z); kereta.add(r); const w = cyl(r, .44, .44, .32, W.ink, 0, -.16, 0, 18), v = cyl(r, .22, .22, .34, '#e6ddd6', 0, -.17, 0, 10); void w; void v; const p = new T.Group(); p.position.copy(r.position); kereta.add(p); r.position.set(0, 0, 0); r.rotation.x = Math.PI / 2; p.add(r); roda.push(p); }
 
   // kon yang boleh dilanggar
-  const kon = []; for (let i = 0; i < 27; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .045, r = JALAN + [-3.7, 3.6][Math.floor(i / 3) % 2], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
-  let jatuh = 0;
+  const kon = []; for (let i = 0; i < 24; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .05, r = JALAN + [0, -.9, .9][i % 3], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
 
-  // ---- keadaan
-  const st = { x: Math.cos(sudut(0)) * JALAN, z: 0, h: Math.PI / 2, v: 0, ke: null, di: 0, pusing: 0 };
-  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), dekat = () => (Math.round(Math.atan2(st.z, st.x) / (Math.PI * 2) * N) + N) % N;
-  const kekunci = {}, joy = { on: false, id: null, x0: 0, y0: 0, x: 0, y: 0 };
-  let pernah = false; const sentuh = matchMedia('(pointer: coarse)').matches;
+  // ---- keadaan: a = sudut kereta sekarang, mau = sudut yang diminta oleh scroll
+  const st = { x: JALAN, z: 0, h: Math.PI / 2, v: 0, a: 0, mau: 0, p: 0, di: -1, balik: 0, arah: 1 };
+  const raya = $('jalanraya'), lekat = $('lekat'), papan2 = $('papan');
+  const dekat = () => Math.max(0, Math.min(N - 1, Math.round(st.a / (Math.PI * 2) * N)));
 
-  const nav = $('hentian'); HENTIAN.forEach(([, n], i) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => pergi(i); nav.append(b); });
   function tunjuk(i) {
-    st.di = i; const el = $('s-' + HENTIAN[i][0]).cloneNode(true); el.removeAttribute('id'); el.querySelectorAll('a[href="#kerja"],a[href="#harga"]').forEach(a => a.remove()); el.querySelectorAll('.btns:empty').forEach(a => a.remove()); el.classList.remove('kepala');
-    const pautan = { video: [...document.querySelectorAll('#vid a')].map(a => [a.textContent, a.href]), bot: [...document.querySelectorAll('#bots a')].map(a => [a.textContent, a.href]) }[HENTIAN[i][0]];
-    if (pautan) { const u = document.createElement('ul'); pautan.forEach(([t, h]) => { const l = document.createElement('li'), a = document.createElement('a'); a.textContent = t; a.href = h; l.append(a); u.append(l); }); el.append(u); }
-    if (i === 0 && !pernah && sentuh) { const c = document.createElement('p'); c.className = 'kecil'; c.textContent = 'Seret skrin untuk pandu, atau tekan bangunan.'; el.append(c); }
-    $('isi').replaceChildren(el); $('isi').scrollTop = 0; $('next').textContent = `Pandu ke ${HENTIAN[(i + 1) % N][1]}`; $('papan').classList.remove('tutup');
-    [...nav.children].forEach((b, k) => { b.setAttribute('aria-current', k === i); if (k === i) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.clientWidth / 2, behavior: tenang ? 'auto' : 'smooth' }); });
+    if (st.di === i) return; st.di = i;
+    const nama = HENTIAN[i][0], el = $('s-' + nama).cloneNode(true); el.removeAttribute('id'); el.classList.remove('kepala');
+    el.querySelectorAll('a[href="#kerja"],a[href="#harga"]').forEach(a => a.remove());
+    if (nama === 'tempah') el.querySelector('.btns')?.remove(); // butang tempah ada dalam bahagian harga di bawah
+    el.querySelectorAll('.btns').forEach(b => { if (!b.children.length) b.remove(); });
+    const pautan = { video: '#vid a', bot: '#bots a' }[nama];
+    if (pautan) { const u = document.createElement('ul'); u.className = 'pautan'; document.querySelectorAll(pautan).forEach(q => { const l = document.createElement('li'), a = document.createElement('a'); a.textContent = q.textContent; a.href = q.href; l.append(a); u.append(l); }); el.append(u); }
+    papan2.replaceChildren(el);
   }
-  const sorok = () => $('papan').classList.add('tutup');
-  function pergi(i) {
-    pernah = true; $('cara').hidden = true;
-    if (tenang) { const a = sudut(i); st.x = Math.cos(a) * JALAN; st.z = Math.sin(a) * JALAN; st.h = a + Math.PI / 2; st.v = 0; st.ke = null; tunjuk(i); camSiap = false; return; }
-    if (i === dekat() && Math.abs(wrap(sudut(i) - Math.atan2(st.z, st.x))) < .05) return tunjuk(i);
-    st.ke = i; sorok();
-  }
-  $('next').onclick = () => pergi((st.di + 1) % N);
-  $('cara').textContent = 'Anak panah atau WASD untuk pandu'; $('cara').hidden = sentuh;
-
-  addEventListener('keydown', e => { if (!root.classList.contains('pandu') || e.ctrlKey || e.metaKey || e.altKey) return; const k = { ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r' }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { kekunci[k] = 1; e.preventDefault(); } else if (e.key.toLowerCase() === 'h') hon(); });
-  addEventListener('keyup', e => { const k = { ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r' }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) kekunci[k] = 0; });
-  addEventListener('blur', () => { for (const k in kekunci) kekunci[k] = 0; joy.on = false; joy.id = null; });
-  const cv = $('pekan'), ray = new T.Raycaster();
-  cv.addEventListener('pointerdown', e => { if (joy.id !== null) return; Object.assign(joy, { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0, on: false }); cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (e.pointerId !== joy.id) return; joy.x = e.clientX - joy.x0; joy.y = joy.y0 - e.clientY; if (Math.hypot(joy.x, joy.y) > 12) joy.on = true; });
-  cv.addEventListener('pointercancel', () => { joy.on = false; joy.id = null; });
-  cv.addEventListener('pointerup', e => { if (e.pointerId !== joy.id) return; const tekan = !joy.on; joy.on = false; joy.id = null; if (!tekan) return; const r = cv.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); let o = ray.intersectObjects(pilih, true)[0]?.object; while (o && o.userData.i === undefined) o = o.parent; if (o) pergi(o.userData.i); });
-
-  let ac; function hon() { try { ac ??= new AudioContext(); ac.resume(); const g = ac.createGain(), t = ac.currentTime; g.connect(ac.destination); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .28); g.gain.linearRampToValueAtTime(0, t + .36); for (const f of [392, 494]) { const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + .4); } } catch { /* tiada audio */ } lonjak = 1; }
-  let lonjak = 0; $('hon').onclick = hon;
-
-  // ---- lagu latar: browser hanya benarkan bunyi selepas sentuhan pertama
-  const lagu = new Audio('lagu.mp3'); lagu.loop = true; lagu.volume = .35; lagu.preload = 'none';
-  let mahu = true; try { mahu = localStorage.lagu !== 'tutup'; } catch { /* tiada storan */ }
-  const papar = () => { $('lagu').setAttribute('aria-pressed', !lagu.paused); $('lagu').textContent = lagu.paused ? 'Lagu' : 'Senyap'; }; lagu.onplay = lagu.onpause = papar;
-  const pasang = () => { if (mahu && lagu.paused && !document.hidden) lagu.play().catch(() => {}); };
-  const mulaLagu = e => { if (!e.target.closest?.('#lagu')) pasang(); if (!lagu.paused || !mahu) for (const n of ['pointerup', 'keydown']) removeEventListener(n, mulaLagu); };
-  for (const n of ['pointerup', 'keydown']) addEventListener(n, mulaLagu);
-  $('lagu').onclick = () => { mahu = lagu.paused; try { localStorage.lagu = mahu ? 'buka' : 'tutup'; } catch { /* tiada storan */ } mahu ? pasang() : lagu.pause(); };
-  let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); } else if (sedang) pasang(); });
 
   // ---- kamera
-  let sempit = false, geserX = 0, geserY = 0, camSiap = false; const cp = new T.Vector3(), ct = new T.Vector3(), cl = new T.Vector3();
-  function saiz() { const w = innerWidth, h = innerHeight; sempit = w <= 760; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < .8 ? 58 : 42; cam.updateProjectionMatrix(); }
-  addEventListener('resize', saiz); saiz();
+  let sempit = false, geserX = 0, geserY = 0, camSiap = false, w = 1, h = 1; const cp = new T.Vector3(), ct = new T.Vector3(), cl = new T.Vector3();
+  function saiz() { w = lekat.clientWidth || 1; h = lekat.clientHeight || 1; sempit = w <= 760; raya.style.height = `${h * (1 + (N - 1) * 1.05)}px`; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < .8 ? 58 : 42; cam.updateProjectionMatrix(); }
   function kamera(dt) {
-    const a = Math.atan2(st.z, st.x), r = Math.hypot(st.x, st.z), jauh = cam.aspect < .8 ? 25 : 22, c = Math.cos(a), s = Math.sin(a), rc = r - jauh; // memandang ke luar, jadi hentian sentiasa menghadap pelawat
-    cp.set(c * rc, cam.aspect < .8 ? 14 : 11.5, s * rc); ct.set(c * (r + 9), 4, s * (r + 9));
-    const k = camSiap ? 1 - Math.exp(-dt * 4.5) : 1; cam.position.lerp(cp, k); cl.lerp(ct, k); cam.lookAt(cl); camSiap = true;
-    const buka = !$('papan').classList.contains('tutup'), gx = buka && !sempit ? -.17 : 0, gy = buka && sempit ? .2 : sempit ? .06 : 0; const q = 1 - Math.exp(-dt * 5); geserX += (gx - geserX) * q; geserY += (gy - geserY) * q;
-    cam.setViewOffset(innerWidth, innerHeight, geserX * innerWidth, geserY * innerHeight, innerWidth, innerHeight);
+    const c = Math.cos(st.a), s = Math.sin(st.a), jauh = cam.aspect < .8 ? 25 : 22, rc = JALAN - jauh; // memandang ke luar, jadi hentian sentiasa menghadap pelawat
+    cp.set(c * rc, cam.aspect < .8 ? 14 : 11.5, s * rc); ct.set(c * (JALAN + 9), 4, s * (JALAN + 9));
+    const k = camSiap && !tenang ? 1 - Math.exp(-dt * 6) : 1; cam.position.lerp(cp, k); cl.lerp(ct, k); cam.lookAt(cl); camSiap = true;
+    const buka = !papan2.classList.contains('tutup'), gx = buka && !sempit ? -.17 : 0, gy = sempit ? (buka ? .2 : .06) : 0, q = 1 - Math.exp(-dt * 5); geserX += (gx - geserX) * q; geserY += (gy - geserY) * q;
+    cam.setViewOffset(w, h, geserX * w, geserY * h, w, h);
     sun.position.set(st.x - c * 26 - s * 14, 38, st.z - s * 26 + c * 14); sun.target.position.set(st.x + c * 9, 0, st.z + s * 9);
   }
 
+  function bacaScroll() {
+    const p = Math.max(0, Math.min(1, -raya.getBoundingClientRect().top / Math.max(1, raya.offsetHeight - h))) * (N - 1), i = Math.min(N - 2, Math.floor(p)), f = Math.max(0, Math.min(1, (p - i - .27) / .46));
+    st.p = p; st.mau = sudut(i + f * f * (3 - 2 * f)); // kereta berhenti sekejap di setiap hentian
+  }
+
   function pandu(dt) {
-    const a = Math.atan2(st.z, st.x); let mau = null, laju = 0;
-    let ix = (kekunci.r || 0) - (kekunci.l || 0), iy = (kekunci.u || 0) - (kekunci.d || 0);
-    if (joy.on) { const p = Math.min(1, Math.hypot(joy.x, joy.y) / 90), n = Math.hypot(joy.x, joy.y) || 1; ix = joy.x / n * p; iy = joy.y / n * p; }
-    if (ix || iy) { st.ke = null; if (!pernah) { pernah = true; $('cara').hidden = true; } mau = Math.atan2(ix * Math.cos(a) + iy * Math.sin(a), -ix * Math.sin(a) + iy * Math.cos(a)); laju = 19 * Math.min(1, Math.hypot(ix, iy)); }
-    else if (st.ke !== null) {
-      const d = wrap(sudut(st.ke) - a), arc = Math.abs(d) * JALAN;
-      if (arc < .7 && Math.abs(st.v) < 5) { const i = st.ke; st.ke = null; tunjuk(i); }
-      else { const l = a + Math.sign(d) * Math.min(Math.max(Math.abs(d), .02), .17); mau = Math.atan2(Math.sin(l) * JALAN - st.z, Math.cos(l) * JALAN - st.x); laju = Math.min(25, 2.5 + arc * 1.5); }
-    }
-    if (mau !== null) { const e = wrap(mau - st.h), t = Math.max(-1, Math.min(1, e * 2.2)); st.pusing += (t - st.pusing) * Math.min(1, dt * 10); st.h += t * 3.9 * dt; laju *= Math.abs(e) > 1.2 ? .35 : 1; } else st.pusing *= Math.exp(-dt * 8);
-    st.v += (laju - st.v) * (1 - Math.exp(-dt * (laju > st.v ? 2.6 : 5)));
-    if (st.v < .03) st.v = 0;
-    st.x += Math.cos(st.h) * st.v * dt; st.z += Math.sin(st.h) * st.v * dt;
-    const r = Math.hypot(st.x, st.z), q = Math.max(23, Math.min(49, r)); if (q !== r) { st.x *= q / r; st.z *= q / r; }
-    // bila pandu sendiri: panel buka apabila berhenti depan hentian, tutup bila pergi
-    const i = dekat(), jarak = Math.abs(wrap(sudut(i) - Math.atan2(st.z, st.x))) * JALAN, tutup = $('papan').classList.contains('tutup');
-    if (st.ke === null) { if (tutup && jarak < 6 && st.v < 7 && r > 33) tunjuk(i); else if (!tutup && (i !== st.di || jarak > 8.5)) sorok(); }
-    kereta.position.set(st.x, 0, st.z); kereta.rotation.y = -st.h; lonjak *= Math.exp(-dt * 6);
-    badan.rotation.x = st.pusing * Math.min(1, st.v / 14) * .07; badan.position.y = lonjak * .35 + Math.sin(performance.now() / 45) * .012; badan.rotation.z = (laju - st.v) * .003;
-    roda.forEach((p, k) => { p.children[0].rotation.y -= st.v * dt / .44; if (k > 1) p.rotation.y = -st.pusing * .4; });
+    bacaScroll();
+    const jarak = (st.mau - st.a) * JALAN, vm = Math.max(-130, Math.min(130, jarak * 6)), dulu = st.v;
+    if (tenang) { st.a = st.mau; st.v = 0; } else { st.v += (vm - st.v) * (1 - Math.exp(-dt * 12)); st.a += st.v * dt / JALAN; if (Math.abs(jarak) < .02 && Math.abs(st.v) < .1) { st.a = st.mau; st.v = 0; } }
+    if (Math.abs(st.v) > 2.5) st.arah = Math.sign(st.v); // scroll ke atas: kereta berpusing balik
+    const kb = 1 - Math.exp(-dt * 8), pusing = ((st.arah < 0 ? 1 : 0) - st.balik) * kb; st.balik += pusing;
+    st.x = Math.cos(st.a) * JALAN; st.z = Math.sin(st.a) * JALAN; st.h = st.a + Math.PI / 2 - st.balik * Math.PI;
+    const k = Math.round(st.p); if (Math.abs(st.p - k) < .34 && Math.abs(sudut(k) - st.a) * JALAN < 7) { tunjuk(k); papan2.classList.remove('tutup'); } else papan2.classList.add('tutup');
+    $('cara').classList.toggle('tutup', st.p > .25);
+    kereta.position.set(st.x, 0, st.z); kereta.rotation.y = -st.h;
+    const laju = Math.abs(st.v), pecut = (laju - Math.abs(dulu)) / Math.max(dt, .001);
+    badan.rotation.z += (Math.max(-.07, Math.min(.07, pecut * .0009)) - badan.rotation.z) * (1 - Math.exp(-dt * 9)); badan.rotation.x = pusing * .5; badan.position.y = tenang ? 0 : Math.sin(performance.now() / 45) * .012;
+    roda.forEach((q, i) => { q.children[0].rotation.y -= laju * dt / .44; if (i > 1) q.rotation.y = pusing * 3; });
     for (const o of kon) {
-      if (!o.v) { const dx = o.g.position.x - st.x, dz = o.g.position.z - st.z; if (dx * dx + dz * dz < 3 && st.v > 2) { const n = Math.hypot(dx, dz) || 1; o.v = new T.Vector3(dx / n * st.v * .7 + Math.cos(st.h) * st.v * .4, 4 + st.v * .25, dz / n * st.v * .7 + Math.sin(st.h) * st.v * .4); o.s.set(st.v * .5, 1, -st.v * .4); jatuh++; $('kon').textContent = jatuh === kon.length ? 'Semua kon jatuh!' : `Kon jatuh: ${jatuh}/${kon.length}`; } }
+      if (!o.v) { const dx = o.g.position.x - st.x, dz = o.g.position.z - st.z; if (dx * dx + dz * dz < 5 && laju > 1.5) { const n = Math.hypot(dx, dz) || 1, u = Math.min(laju, 22), c = Math.cos(st.h), s = Math.sin(st.h); o.v = new T.Vector3(dx / n * u * .5 + c * u * .6, 5 + u * .3, dz / n * u * .5 + s * u * .6); o.s.set(u * .5, 1, -u * .4); } }
       else if (o.v.lengthSq() > .01) { o.v.y -= 22 * dt; o.g.position.addScaledVector(o.v, dt); o.g.rotation.x += o.s.x * dt; o.g.rotation.z += o.s.z * dt; if (o.g.position.y < .35 && o.v.y < 0) { o.g.position.y = .35; if (o.v.y > -2) { o.v.set(0, 0, 0); o.g.rotation.set(Math.PI / 2 - .25, o.g.rotation.y, 0); } else { o.v.multiplyScalar(.5); o.v.y *= -.7; o.s.multiplyScalar(.5); } } }
     }
   }
 
-  const tick = (dt, t) => { pandu(dt); gerak.forEach(f => f(t, dt, dekat())); kamera(dt); };
-  let akhir = 0, masa = 0; const jalan = now => { const dt = Math.min(.05, (now - akhir) / 1000 || .016); akhir = now; if (!tenang) masa += dt; tick(dt, masa); gl.render(scene, cam); };
-  function mod(p) { root.classList.toggle('pandu', p); if (p) { saiz(); scrollTo(0, 0); } gl.setAnimationLoop(p ? jalan : null); }
-  $('kesenarai').onclick = () => { lagu.pause(); mod(false); }; $('kepekan').onclick = () => { mod(true); pasang(); };
-  root.classList.add('adapekan'); tunjuk(0); mod(true);
+  // ---- lagu latar: browser hanya benarkan bunyi selepas ketikan pertama; scroll sahaja tidak dikira
+  const lagu = new Audio('lagu.mp3'); lagu.loop = true; lagu.volume = .35; lagu.preload = 'none';
+  let mahu = true; try { mahu = localStorage.lagu !== 'tutup'; } catch { /* tiada storan */ }
+  const papar = () => { $('lagu').setAttribute('aria-pressed', !lagu.paused); }; lagu.onplay = lagu.onpause = papar;
+  const pasang = () => { if (mahu && lagu.paused && !document.hidden) lagu.play().then(henti).catch(() => {}); };
+  const cuba = e => { if (!e.target.closest?.('#lagu')) pasang(); }, henti = () => ['pointerup', 'touchend', 'keydown'].forEach(n => removeEventListener(n, cuba));
+  if (mahu) for (const n of ['pointerup', 'touchend', 'keydown']) addEventListener(n, cuba);
+  $('lagu').onclick = () => { mahu = lagu.paused; henti(); try { localStorage.lagu = mahu ? 'buka' : 'tutup'; } catch { /* tiada storan */ } mahu ? pasang() : lagu.pause(); };
+  let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); } else if (sedang) pasang(); });
+
+  let akhir = 0, masa = 0; const jalan = now => { const dt = Math.min(.05, (now - akhir) / 1000 || .016); akhir = now; if (!tenang) masa += dt; pandu(dt); gerak.forEach(f => f(masa, dt, dekat())); kamera(dt); gl.render(scene, cam); };
+  root.classList.add('pandu'); saiz(); new ResizeObserver(saiz).observe(lekat);
+  bacaScroll(); st.a = st.mau; // buka semula di tengah halaman: kereta terus di situ
+  new IntersectionObserver(e => gl.setAnimationLoop(e.at(-1).isIntersecting ? jalan : null)).observe(lekat);
 }

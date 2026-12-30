@@ -92,41 +92,33 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .eq{display:flex;align-items:center;gap:1.6%;height:220px}.eq i{flex:1;background:var(--oren);border-radius:99px;animation:eq 1.3s ease-in-out infinite alternate}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .model{display:flex;flex-wrap:wrap;gap:10px}.model span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700}
-/* pekan */
-#pekan,#ui{display:none}
-.pandu body{overflow:hidden}.pandu #senarai{display:none}
-.pandu #pekan{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;background:#ff9a3d;outline:none;cursor:grab}
-.pandu #ui{display:block}
-#ui{position:fixed;inset:0;pointer-events:none;z-index:2}
-#ui>*{position:absolute;pointer-events:auto}
-#atasbar{left:0;right:0;top:0;padding:14px max(18px,2.4vw);display:flex;gap:10px;align-items:center;pointer-events:none!important}
-#atasbar b{margin-right:auto;font-stretch:125%;font-weight:850;font-size:19px}
-#atasbar button{pointer-events:auto}
-#ui button,.balik{font:700 16px/1.2 Archivo,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
-#ui button.b{background:#fff;color:var(--ink)}#ui #lagu[aria-pressed=true]{background:#ffe04a}
-#papan{left:max(18px,2.4vw);top:50%;transform:translateY(-50%);width:min(430px,38vw);max-height:calc(100dvh - 190px);background:#fff;border-radius:20px;display:flex;flex-direction:column;transition:opacity .25s,translate .25s}
-#papan.tutup{opacity:0;translate:-24px 0;pointer-events:none;visibility:hidden}
-#isi{overflow-y:auto;padding:26px 26px 14px;overscroll-behavior:contain}
-#isi .teks{gap:14px}#isi h1,#isi h2{font-size:clamp(25px,2.5vw,34px)}
-#isi .rm{font-size:84px}#isi .lain{grid-template-columns:minmax(0,1fr);gap:18px}#isi .btn.b{background:#ffe3bd}#isi ul a{display:inline-block;padding:4px 0}
-#lepas{padding:12px 26px 22px}#lepas button{width:100%;background:var(--merah)}
-#hentian{left:0;right:0;bottom:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:12px max(18px,2.4vw) max(16px,env(safe-area-inset-bottom));scrollbar-width:none}
-#hentian button{flex:none;background:#fff;color:var(--ink)}#hentian button[aria-current=true]{background:var(--ink);color:#fff}
-#kon,#cara{background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;font-weight:650;font-size:15px}
-#kon{right:max(18px,2.4vw);top:72px;z-index:1}#kon:empty{display:none}
-#cara{right:max(18px,2.4vw);bottom:82px;pointer-events:none}
-.balik{position:fixed;right:16px;bottom:16px;z-index:3;display:none}.adapekan:not(.pandu) .balik{display:block}
-@media(max-width:760px){#papan{left:10px;right:10px;width:auto;top:auto;bottom:76px;transform:none;max-height:43dvh}#papan.tutup{translate:0 24px}#isi{padding:18px 18px 8px}#lepas{padding:8px 18px 14px}#cara{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:92vw;bottom:auto;top:66px}#atasbar{padding:10px 12px;gap:6px}#atasbar b{font-size:16px}#atasbar button{padding:8px 12px}#isi h1,#isi h2{font-size:25px}#isi .rm{font-size:66px}#isi .teks{gap:10px}#isi p{line-height:1.42;font-size:16px}#isi .nombor dt{font-size:28px}#isi .nombor dd{margin:0}}
-@media(prefers-reduced-motion:reduce){.eq i{animation:none}#papan{transition:none}}
+/* pekan: scroll memandu kereta; tinggi #jalanraya ditetapkan oleh pekan.js */
+#jalanraya{display:none;background:#ff9a3d}
+.pandu #jalanraya{display:block}.pandu .dalam{display:none}
+#lekat{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+#pekan{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+#ui{position:absolute;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}
+#ui>*{position:absolute}#ui a,#lagu{pointer-events:auto}
+#nama{left:max(18px,2.4vw);top:18px;font-stretch:125%;font-weight:850;font-size:19px}
+#lagu{right:max(10px,1.8vw);top:9px;width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+#lagu[aria-pressed=true] .off,#lagu[aria-pressed=false] .on{display:none}
+#papan{left:max(18px,2.4vw);top:50%;transform:translateY(-50%);width:min(430px,38vw);background:#fff;border-radius:20px;padding:26px;transition:opacity .25s,translate .25s}
+#papan.tutup{opacity:0;translate:-28px 0;visibility:hidden;transition:opacity .2s,translate .2s,visibility 0s .2s}
+#papan .teks{gap:14px}#papan h1,#papan h2{font-size:clamp(25px,2.5vw,34px)}
+#papan .rm{font-size:84px}#papan .lain{grid-template-columns:minmax(0,1fr);gap:14px}#papan .btn.b{background:#ffe3bd}#papan li a{display:inline-block;padding:5px 0}
+#cara{left:50%;translate:-50% 0;bottom:22px;margin:0;font-weight:750;font-size:18px;color:#fff;transition:opacity .3s}#cara.tutup{opacity:0}
+#cara::after{content:"";display:block;width:14px;height:14px;margin:2px auto 0;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg;animation:turun 1.1s ease-in-out infinite alternate}
+@keyframes turun{to{translate:0 7px}}
+@media(max-width:760px){#papan{left:10px;right:10px;width:auto;top:auto;bottom:74px;transform:none;padding:18px}#papan.tutup{translate:0 28px}#papan .teks{gap:10px}#papan h1,#papan h2{font-size:25px}#papan p,#papan li{line-height:1.42;font-size:16px}#papan ul:not(.pautan),#papan .kecil{display:none}#papan .pautan{gap:0}#papan .rm{font-size:66px}#papan .nombor dt{font-size:28px}#papan .nombor dd{margin:0}#papan .lain p{font-size:15px}}
+@media(max-height:760px) and (min-width:761px){#papan{padding:20px}#papan .kecil{display:none}#papan .teks{gap:10px}#papan p,#papan li{font-size:15px;line-height:1.45}}
+@media(prefers-reduced-motion:reduce){.eq i,#cara::after{animation:none}#papan{transition:none}}
 </style>
 </head>
 <body>
 
 
-<canvas id="pekan" tabindex="0" aria-label="Pekan 3D. Pandu dengan anak panah, atau pilih hentian di bawah."></canvas>
-<div id="ui"><div id="atasbar"><b>Muhd Naqib</b><button id="lagu" class="b" aria-pressed="false">Lagu</button><button id="hon" class="b">Hon</button><button id="kesenarai">Senarai</button></div><div id="kon" aria-live="polite"></div><section id="papan" aria-live="polite"><div id="isi"></div><div id="lepas"><button id="next"></button></div></section><div id="cara"></div><nav id="hentian" aria-label="Hentian"></nav></div>
-<button class="balik" id="kepekan">Pandu keliling</button>
-<div id="senarai"><header class="hero band"><div class="in">
+<div id="jalanraya"><div id="lekat"><canvas id="pekan" aria-hidden="true"></canvas><div id="ui"><b id="nama">Muhd Naqib</b><button id="lagu" aria-pressed="false" aria-label="Lagu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><section id="papan" aria-live="polite"></section><p id="cara">Scroll untuk pandu</p></div></div></div>
+<div id="senarai"><header class="hero band dalam"><div class="in">
 <nav aria-label="Utama"><a href="#atas">Muhd Naqib</a><a href="#kerja">Kerja</a><a href="#bot">Bot</a><a href="#harga">Harga</a><a href="#hubungi">Hubungi</a></nav>
 <div class="dua" id="atas">
 <div class="teks" id="s-danial"><h1>Saya Danial. Saya bina bot, app dan video.</h1>
@@ -137,7 +129,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 </div></div></header>
 
 <main>
-<section class="kemudi band" id="kerja"><div class="in dua">
+<section class="kemudi band dalam" id="kerja"><div class="in dua">
 <div class="teks" id="s-kemudi"><h2>Kemudi: Android Auto tanpa dongle</h2>
 <p>App Android yang hantar paparan Android Auto ke skrin kereta CarbitLink, guna kabel USB sahaja. Saya bina sebab skrin Proton Saga MC2 saya tak ada Android Auto.</p>
 <ul><li>Peta penuh pada skrin kereta, dengan sentuhan</li><li>Resolusi ikut kereta, bunyi Bluetooth dan mod malam</li><li>Percuma, code terbuka</li></ul>
@@ -146,45 +138,45 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <figure style="margin:0"><img src="img/kemudi.jpg" alt="Android Auto pada skrin kereta melalui Kemudi" width="1024" height="600" style="border-radius:14px;border:10px solid #0f0c0b"><figcaption class="kecil" style="margin-top:12px">Tangkapan skrin sebenar dari Proton Saga MC2</figcaption></figure>
 </div></section>
 
-<section class="gaya band"><div class="in dua">
+<section class="gaya band dalam"><div class="in dua">
 <figure style="margin:0"><img src="img/gayafoto.jpg" alt="GayaFoto dengan deretan preset gambar" width="1280" height="470" loading="lazy"><figcaption class="kecil" style="margin-top:12px">Gambar contoh: Marufish, CC BY-SA 2.0</figcaption></figure>
 <div class="teks" id="s-gayafoto"><h2>GayaFoto: edit banyak gambar sekali gus</h2>
 <p>Pilih satu daripada 17 preset, terus kena pada semua gambar. Semuanya jalan dalam browser, jadi gambar tak keluar dari telefon atau komputer awak.</p>
 <div class="btns"><a class="btn b" href="https://muhdnaqib123.github.io/gayafoto/">Cuba percuma</a></div></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band dalam"><div class="in">
 <div class="kepala teks" id="s-video"><h2>Video animasi yang dibuat dengan code</h2><p>Kisah benar yang pelik, dengan watak kartun dalam set 3D. Fakta disemak dulu, lepas tu video terbit di YouTube dalam Bahasa Melayu dan Inggeris.</p></div>
 <div class="vid" id="vid"></div>
 </div></section>
 
-<section class="merah band" id="bot"><div class="in">
+<section class="merah band dalam" id="bot"><div class="in">
 <div class="kepala teks" id="s-bot"><h2>Empat bot yang tengah jalan sekarang</h2><p>Semuanya bot Telegram sebenar. Tekan dan cuba sendiri.</p></div>
 <div class="bots" id="bots"></div>
 <p class="kecil" style="margin-top:16px">Perbualan di atas ialah contoh.</p>
 </div></section>
 
-<section class="portal band"><div class="in dua">
+<section class="portal band dalam"><div class="in dua">
 <div class="teks" id="s-portal"><h2>Portal API: satu key, 19 model AI</h2><p>GPT, DeepSeek, GLM, Qwen, Kimi dan lain-lain dari satu endpoint yang serasi dengan OpenAI. Bayar DuitNow QR atau FPX, dan key terus aktif dalam beberapa saat.</p><ul><li>272 key dikeluarkan sejak 12 November 2026</li><li>Log masuk tanpa password, disahkan dalam Telegram</li><li>Refund automatik bila panggilan gagal</li><li>Jalan dengan Cursor, Cline, n8n dan SDK</li></ul><div class="btns"><a class="btn" href="https://portal.muhdnaqib.my.id">Buka portal</a></div></div>
 <div class="model"><span>GPT</span><span>DeepSeek</span><span>GLM</span><span>Qwen</span><span>Kimi</span><span>MiniMax</span><span>MiMo</span><span>Hunyuan</span></div></div></section>
 
-<section class="kemudi band"><div class="in dua">
+<section class="kemudi band dalam"><div class="in dua">
 <div class="teks" id="s-autopost"><h2>Autoposting: siap sekali, terbit sendiri</h2><p>Sistem saya hantar kandungan ke YouTube, TikTok, Facebook, Instagram dan Threads ikut jadual. Setiap video diperiksa dulu, dan sistem halang benda sama dipost dua kali.</p><p>Untuk Threads, bot saya sendiri yang susun dan hantar.</p><div class="btns"><a class="btn b" href="https://www.threads.com/@postmudahbot">Tengok @postmudahbot</a></div></div>
 <ol><li><h3>Semak</h3><p>Gambar, bunyi dan fakta.</p></li><li><h3>Masuk jadual</h3><p>Slot kosong seterusnya dipilih.</p></li><li><h3>Terbit</h3><p>Rekod disimpan, jadi tiada post berulang.</p></li></ol></div></section>
 
-<section class="suara band"><div class="in dua">
+<section class="suara band dalam"><div class="in dua">
 <div class="teks" id="s-elevenlabs"><h2>Contributor suara di ElevenLabs</h2><p>Saya buat voice clone dan sumbang suara di ElevenLabs, platform suara AI. Muzik latar dan thumbnail video saya pun dijana di situ, termasuk lagu dalam web ni.</p><div class="btns"><a class="btn b" href="https://elevenlabs.io">Kenali ElevenLabs</a></div></div>
 <div class="eq" id="eq" aria-hidden="true"></div></div></section>
 
-<section class="booth band"><div class="in dua">
+<section class="booth band dalam"><div class="in dua">
 <div class="teks" id="s-booth"><h2>Photobooth: tiga snap jadi satu Polaroid</h2><p>Dua orang boleh kongsi kod dan tekan shutter serentak dari tempat berbeza. Hasilnya strip Polaroid dan video menegak.</p><div class="btns"><a class="btn" href="https://booth.binadigital.my">Buka booth</a></div></div>
 <img src="img/booth.jpg" alt="Laman Booth Bina Digital" width="1100" height="640" loading="lazy" style="border-radius:14px;border:3px solid var(--ink)"></div></section>
 
-<section class="band"><div class="in dua">
+<section class="band dalam"><div class="in dua">
 <div class="teks" id="s-vps"><h2>Bilik server: semua atas satu VPS</h2><p>Bot, portal, app dan backup jalan atas satu mesin 2 vCPU dan 8 GB. Dari kod sampai bil, saya urus sendiri.</p><ul><li>Docker, Caddy, SQLite dan Tailscale</li><li>Backup ke Cloudflare R2 setiap awal pagi, lapor ke Telegram</li><li>Hermes Agent, operator automasi dengan lebih 45 skill</li></ul></div>
 <div class="model"><span>Python</span><span>Node.js</span><span>Kotlin</span><span>Docker</span><span>Caddy</span><span>SQLite</span><span>Tailscale</span><span>Cloudflare R2</span><span>Linux</span></div></div></section>
 
-<section class="gaya band"><div class="in"><div class="teks" id="s-makmal"><h2>Makmal: benda yang saya cuba-cuba</h2><div class="lain" style="margin:0"><div><h3>Enjin catur 4,096 bait</h3><p>Enjin catur lengkap dalam Python yang muat dalam 4 KB, untuk pertandingan make.fun. <a href="https://github.com/muhdnaqib123/tiny-chess-4096">Tengok code</a></p></div><div><h3>Automasi MCMC Speed Test</h3><p>Baca screenshot speed test, ambil GPS dan kelajuan, kemudian isi borang secara automatik. <a href="https://muhdnaqib123.github.io/naqib-ai-lab/">Baca cara ia dibuat</a></p></div><div><h3>Kawal telefon dari jauh</h3><p>Kendalikan telefon Android melalui APK dan ADB untuk kerja yang berulang.</p></div><div><h3>Keselamatan web</h3><p>Uji keselamatan web app sendiri, dan belajar bug bounty.</p></div></div></div></div></section>
+<section class="gaya band dalam"><div class="in"><div class="teks" id="s-makmal"><h2>Makmal: benda yang saya cuba-cuba</h2><div class="lain" style="margin:0"><div><h3>Enjin catur 4,096 bait</h3><p>Enjin catur lengkap dalam Python yang muat dalam 4 KB, untuk pertandingan make.fun. <a href="https://github.com/muhdnaqib123/tiny-chess-4096">Tengok code</a></p></div><div><h3>Automasi MCMC Speed Test</h3><p>Baca screenshot speed test, ambil GPS dan kelajuan, kemudian isi borang secara automatik. <a href="https://muhdnaqib123.github.io/naqib-ai-lab/">Baca cara ia dibuat</a></p></div><div><h3>Kawal telefon dari jauh</h3><p>Kendalikan telefon Android melalui APK dan ADB untuk kerja yang berulang.</p></div><div><h3>Keselamatan web</h3><p>Uji keselamatan web app sendiri, dan belajar bug bounty.</p></div></div></div></div></section>
 
 <section class="band"><div class="in"><div class="kepala"><h2>Bot awak boleh buat apa</h2></div><div class="jenis" id="jenis"></div></div></section>
 
@@ -199,7 +191,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <section class="akhir band" id="hubungi"><div class="in"><div class="teks"><h2>Ada idea? Cerita kat saya.</h2><p>Mesej ringkas pun tak apa, nanti saya tanya yang selebihnya.</p>
 <div class="btns"><a class="btn" href="https://t.me/kingsman1299">Telegram @kingsman1299</a><a class="btn b" href="https://www.threads.com/@naqibstagram">Threads @naqibstagram</a></div></div>
-<footer><a href="https://github.com/muhdnaqib123">GitHub</a><a href="https://portal.muhdnaqib.my.id">Portal API</a><a href="https://kemudi.muhdnaqib.my.id">Kemudi</a><a href="https://www.youtube.com/watch?v=Izekxp8dcu8">YouTube</a><a href="#atas">Balik ke atas</a></footer></div></section></div>
+<footer><a href="https://github.com/muhdnaqib123">GitHub</a><a href="https://portal.muhdnaqib.my.id">Portal API</a><a href="https://kemudi.muhdnaqib.my.id">Kemudi</a><a href="https://www.youtube.com/watch?v=Izekxp8dcu8">YouTube</a><a href="#">Balik ke atas</a></footer></div></section></div>
 
 <script>{
 const isi=(id,a,f)=>document.getElementById(id).innerHTML=a.map(f).join('');

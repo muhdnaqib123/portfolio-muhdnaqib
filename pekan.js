@@ -13,7 +13,7 @@ const TEKS = {
   bot: ['Empat bot yang tengah jalan sekarang', 'Semuanya bot Telegram sebenar yang awak boleh cuba.', ['Pilih bot', '#bot']],
   portal: ['Portal API: satu key, 19 model AI', 'Bayar DuitNow QR atau FPX, dan key terus aktif dalam beberapa saat.', ['Buka portal', 'https://portal.muhdnaqib.my.id']],
   autopost: ['Autoposting: siap sekali, terbit sendiri', 'YouTube, TikTok, Facebook, Instagram dan Threads, ikut jadual.', ['Tengok @postmudahbot', 'https://www.threads.com/@postmudahbot']],
-  elevenlabs: ['Contributor suara di ElevenLabs', 'Lagu yang awak dengar sekarang pun dijana di situ.', ['Kenali ElevenLabs', 'https://elevenlabs.io']],
+  elevenlabs: ['Contributor suara di ElevenLabs', 'Lagu yang awak dengar sekarang pun dijana di situ.', ['Dengar suara saya', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
   gayafoto: ['GayaFoto: edit banyak gambar sekali gus', 'Pilih satu gaya, semua gambar ikut. Siap dalam browser.', ['Cuba percuma', 'https://muhdnaqib123.github.io/gayafoto/']],
   booth: ['Photobooth: tiga snap jadi satu Polaroid', 'Dua orang boleh tekan shutter serentak dari tempat berbeza.', ['Buka booth', 'https://booth.binadigital.my']],
   vps: ['Bilik server: semua atas satu VPS', 'Bot, portal, app dan backup. Dari kod sampai bil, saya urus sendiri.', ['Tengok susunannya', '#s-vps']],

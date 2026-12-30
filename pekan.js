@@ -4,10 +4,10 @@ import * as T from './lib/three.module.min.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HENTIAN = [['danial', 'Danial'], ['kemudi', 'Kemudi'], ['video', 'Video animasi'], ['portal', 'Portal API'],
+const HENTIAN = [['danial', 'Muhd Naqib Danial'], ['kemudi', 'Kemudi'], ['video', 'Video animasi'], ['portal', 'Portal API'],
   ['autopost', 'Autoposting'], ['elevenlabs', 'ElevenLabs'], ['booth', 'Photobooth'], ['vps', 'Bilik server'], ['makmal', 'Makmal']];
 const TEKS = {
-  danial: ['Saya Danial. Saya bina app, sistem dan video.', '52 pelanggan, 116 order berbayar dan 19 model AI setakat ini.'],
+  danial: ['Saya Muhd Naqib Danial. Saya bina app, sistem dan video.', '52 pelanggan, 116 order berbayar dan 19 model AI setakat ini.'],
   kemudi: ['Kemudi: Android Auto tanpa dongle', 'App yang hantar Android Auto ke skrin kereta CarbitLink, guna kabel USB sahaja.', ['Buka laman Kemudi', 'https://kemudi.muhdnaqib.my.id'], ['Tengok code', 'https://github.com/muhdnaqib123/kemudi-public']],
   video: ['Video animasi yang dibuat dengan code', 'Kisah benar yang pelik, dalam Bahasa Melayu dan Inggeris.', ['Tengok semua video', '#s-video']],
   portal: ['Portal API: satu key, 19 model AI', 'Bayar DuitNow QR atau FPX, dan key terus aktif dalam beberapa saat.', ['Buka portal', 'https://portal.muhdnaqib.my.id']],

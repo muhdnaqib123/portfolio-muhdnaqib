@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhd Naqib (Danial)</title>
-<meta name="description" content="Portfolio Danial: app Android Kemudi, bot Telegram, GayaFoto dan video animasi. Tempah bot Telegram sendiri, harga promo RM59.">
-<meta property="og:title" content="Muhd Naqib (Danial): bot, app dan video">
-<meta property="og:description" content="Tengok kerja yang dah siap, dan tempah bot Telegram sendiri dengan harga promo RM59.">
+<meta name="description" content="Portfolio Danial: app Android Kemudi, portal API, autoposting, photobooth dan video animasi.">
+<meta property="og:title" content="Muhd Naqib (Danial): app, sistem dan video">
+<meta property="og:description" content="Tengok kerja yang dah siap: app, portal API, autoposting dan video animasi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muhdnaqib.my.id/">
 <meta property="og:image" content="https://muhdnaqib.my.id/img/kongsi.jpg">
@@ -55,6 +55,7 @@ nav a:first-child{margin-right:auto;font-weight:850;font-stretch:125%}
 .gaya img{border-radius:12px;border:1px solid #3a3a3a}
 ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .kepala{display:grid;gap:14px;margin-bottom:32px}
+#utama{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-bottom:28px;background:#000}
 .vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
 .vid a{text-decoration:none;font-weight:650;line-height:1.35;display:grid;gap:10px;align-content:start}
 .vid a:hover{text-decoration:underline}
@@ -124,12 +125,12 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <div id="jalanraya"><div id="lekat"><canvas id="pekan" aria-hidden="true"></canvas><div id="yt"></div><div id="ui"><b id="nama">Muhd Naqib</b><button id="lagu" aria-pressed="false" aria-label="Lagu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><section id="papan" aria-live="polite"></section><p id="cara">Scroll untuk pandu</p></div></div></div>
 <div id="senarai"><header class="hero band dalam"><div class="in">
-<nav aria-label="Utama"><a href="#atas">Muhd Naqib</a><a href="#kerja">Kerja</a><a href="#bot">Bot</a><a href="#harga">Harga</a><a href="#hubungi">Hubungi</a></nav>
+<nav aria-label="Utama"><a href="#atas">Muhd Naqib</a><a href="#kerja">Kerja</a><a href="#hubungi">Hubungi</a></nav>
 <div class="dua" id="atas">
-<div class="teks" id="s-danial"><h1>Saya Danial. Saya bina bot, app dan video.</h1>
+<div class="teks" id="s-danial"><h1>Saya Danial. Saya bina app, sistem dan video.</h1>
 <p>Nama penuh saya Muhd Naqib, dari Selangor. Semua projek kat sini saya bina dan jalankan sendiri.</p>
 <dl class="nombor"><div><dt>52</dt><dd>pelanggan</dd></div><div><dt>116</dt><dd>order berbayar</dd></div><div><dt>19</dt><dd>model AI</dd></div></dl>
-<div class="btns"><a class="btn" href="#kerja">Tengok kerja saya</a><a class="btn b" href="#harga">Tempah bot, RM59</a></div></div>
+<div class="btns"><a class="btn" href="#kerja">Tengok kerja saya</a></div></div>
 <div class="meja"><img class="gambar" src="danial.jpg" alt="Danial" width="750" height="825"><img class="v1" src="img/video-babi.jpg" alt="Thumbnail video Perang Babi" width="800" height="450"><img class="kereta" src="img/kemudi.jpg" alt="Kemudi pada skrin kereta" width="1024" height="600"><img class="v2" src="img/video-emu.jpg" alt="Thumbnail video Perang Emu" width="800" height="450"></div>
 </div></div></header>
 
@@ -143,22 +144,10 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <figure style="margin:0"><img src="img/kemudi.jpg" alt="Android Auto pada skrin kereta melalui Kemudi" width="1024" height="600" style="border-radius:14px;border:10px solid #0f0c0b"><figcaption class="kecil" style="margin-top:12px">Tangkapan skrin sebenar dari Proton Saga MC2</figcaption></figure>
 </div></section>
 
-<section class="gaya band dalam"><div class="in dua">
-<figure style="margin:0"><img src="img/gayafoto.jpg" alt="GayaFoto dengan deretan preset gambar" width="1280" height="470" loading="lazy"><figcaption class="kecil" style="margin-top:12px">Gambar contoh: Marufish, CC BY-SA 2.0</figcaption></figure>
-<div class="teks" id="s-gayafoto"><h2>GayaFoto: edit banyak gambar sekali gus</h2>
-<p>Pilih satu daripada 17 preset, terus kena pada semua gambar. Semuanya jalan dalam browser, jadi gambar tak keluar dari telefon atau komputer awak.</p>
-<div class="btns"><a class="btn b" href="https://muhdnaqib123.github.io/gayafoto/">Cuba percuma</a></div></div>
-</div></section>
-
 <section class="band dalam"><div class="in">
 <div class="kepala teks" id="s-video"><h2>Video animasi yang dibuat dengan code</h2><p>Kisah benar yang pelik, dengan watak kartun dalam set 3D. Fakta disemak dulu, lepas tu video terbit di YouTube dalam Bahasa Melayu dan Inggeris.</p></div>
+<iframe id="utama" data-v="Izekxp8dcu8" title="Perang gara-gara seekor babi" src="https://www.youtube-nocookie.com/embed/Izekxp8dcu8?rel=0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <div class="vid" id="vid"></div>
-</div></section>
-
-<section class="merah band dalam" id="bot"><div class="in">
-<div class="kepala teks" id="s-bot"><h2>Empat bot yang tengah jalan sekarang</h2><p>Semuanya bot Telegram sebenar. Tekan dan cuba sendiri.</p></div>
-<div class="bots" id="bots"></div>
-<p class="kecil" style="margin-top:16px">Perbualan di atas ialah contoh.</p>
 </div></section>
 
 <section class="portal band dalam"><div class="in dua">
@@ -183,15 +172,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <section class="gaya band dalam"><div class="in"><div class="teks" id="s-makmal"><h2>Makmal: benda yang saya cuba-cuba</h2><div class="lain" style="margin:0"><div><h3>Enjin catur 4,096 bait</h3><p>Enjin catur lengkap dalam Python yang muat dalam 4 KB, untuk pertandingan make.fun. <a href="https://github.com/muhdnaqib123/tiny-chess-4096">Tengok code</a></p></div><div><h3>Automasi MCMC Speed Test</h3><p>Baca screenshot speed test, ambil GPS dan kelajuan, kemudian isi borang secara automatik. <a href="https://muhdnaqib123.github.io/naqib-ai-lab/">Baca cara ia dibuat</a></p></div><div><h3>Kawal telefon dari jauh</h3><p>Kendalikan telefon Android melalui APK dan ADB untuk kerja yang berulang.</p></div><div><h3>Keselamatan web</h3><p>Uji keselamatan web app sendiri, dan belajar bug bounty.</p></div></div></div></div></section>
 
-<section class="band"><div class="in"><div class="kepala"><h2>Bot awak boleh buat apa</h2></div><div class="jenis" id="jenis"></div></div></section>
-
-<section class="harga band" id="harga"><div class="in dua">
-<div class="teks" id="s-tempah"><h2>Satu bot Telegram untuk awak</h2><div><s>RM149</s><div class="rm">RM59</div></div><p>Harga promo. Ubah teks dan maklumat asas sebelum serahan dah termasuk.</p>
-<div class="btns"><a class="btn" href="https://t.me/kingsman1299">Telegram @kingsman1299</a><a class="btn b" href="https://www.threads.com/@naqibstagram">Threads @naqibstagram</a></div></div>
-<ol><li><h3>Cerita apa yang awak nak</h3><p>Kerja apa yang paling banyak makan masa awak sekarang.</p></li><li><h3>Setuju dulu cara bot bekerja</h3><p>Saya tunjuk langkah demi langkah sebelum bina.</p></li><li><h3>Cuba dengan telefon sendiri</h3><p>Kalau ada yang tak kena, saya betulkan.</p></li><li><h3>Bot mula kerja</h3><p>Saya ajar cara tukar harga dan senarai produk sendiri.</p></li></ol>
-</div></section>
-
-<section class="band"><div class="in dua" style="align-items:start"><h2>Soalan lazim</h2><div id="faq"></div></div></section>
 </main>
 
 <section class="akhir band" id="hubungi"><div class="in"><div class="teks"><h2>Ada idea? Cerita kat saya.</h2><p>Mesej ringkas pun tak apa, nanti saya tanya yang selebihnya.</p>
@@ -200,12 +180,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <script>{
 const isi=(id,a,f)=>document.getElementById(id).innerHTML=a.map(f).join('');
-isi('vid',[['babi','Izekxp8dcu8','Perang gara-gara seekor babi'],['menari','4HWgy0NyXdE','Wabak menari 1518'],['molases','3qyw0mK39Lk','Tsunami sirap gula Boston'],['karansebes','rbbbT1xr_3w','Tentera yang berperang sesama sendiri'],['emu','jaOoqCAc5kM','The Great Emu War'],['ulser','a1GWQmXbeuM','He drank bacteria, then won a Nobel']],
+isi('vid',[['menari','4HWgy0NyXdE','Wabak menari 1518'],['molases','3qyw0mK39Lk','Tsunami sirap gula Boston'],['karansebes','rbbbT1xr_3w','Tentera yang berperang sesama sendiri'],['emu','jaOoqCAc5kM','The Great Emu War'],['ulser','a1GWQmXbeuM','He drank bacteria, then won a Nobel']],
 ([n,v,t])=>`<a href="https://www.youtube.com/watch?v=${v}"><img src="img/video-${n}.jpg" alt="" width="800" height="450" loading="lazy">${t}</a>`);
-isi('bots',[['Shopee UGC Bot','ShopeeAffVidbot','Tampal link produk Shopee, dapat video pendek siap untuk posting.',['Tampal link produk Shopee','Baca produk dan tulis skrip...','Siap. Ini video awak.']],['JagaMakan','Dietracker123bot','Hantar gambar makanan, dapat kalori dan makro. Ada streak, graf berat dan cabaran 1 lawan 1.',['Hantar gambar nasi lemak','Dah direkod untuk sarapan.','Jangan lupa rekod makan tengah hari nanti.']],['Post Mudah','Postmudahbot','Susun dan jadualkan kandungan Threads, baca balasan dan pantau kata kunci.',['Post ni esok pukul 9 pagi','Dah masuk jadual.','Saya beritahu bila dah naik.']],['BotSakti','Superbotbynaqib_bot','Alat percuma: jana gambar dengan lebih 50 model, muat turun video dan gambar gaya brat.',['Kucing naik motor, 4 model','Menjana 4 gambar...','Siap. Pilih yang mana?']]],
-([n,u,d,c])=>`<article class="bot"><div><h3>${n}</h3><p>${d}</p></div><div class="chat">${c.map((x,i)=>`<p class="${i?'':'s'}">${x}</p>`).join('')}</div><a class="btn" style="justify-content:center" href="https://t.me/${u}">Buka @${u}</a></article>`);
-isi('jenis',[['Ambil order','Pelanggan pilih produk dan isi borang pendek. Awak terus dapat notifikasi.'],['Urus tempahan','Ambil nama, tarikh dan masa, sahkan dengan pelanggan, kemudian ingatkan awak.'],['Jawab soalan','Harga, lokasi dan waktu buka dijawab automatik. Soalan pelik diserahkan kepada awak.'],['Bantu reseller','Tunjuk harga ejen, baki stok dan produk yang aktif.'],['Hantar peringatan','Bayaran, temu janji, kelas atau tugasan, pada masa yang ditetapkan.'],['Simpan rekod','Setiap order dan maklumat pelanggan tersusun, senang dicari semula.'],['Suka-suka','Kuiz group, undian, atau peringatan hari lahir kawan.']],([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`);
-isi('faq',[['Bot ni untuk bisnes sahaja ke?','Tak. Reseller, group kawan-kawan dan kegunaan sendiri pun boleh.'],['Pelanggan kena install apa-apa ke?','Tak payah. Telegram dalam telefon mereka dah cukup. Tekan link bot, terus boleh guna.'],['Berapa lama nak siap?','Bot ringkas biasanya siap dalam beberapa hari. Kalau fungsinya banyak, saya beritahu jangkaan masa sebelum mula.'],['Boleh tukar harga atau produk sendiri?','Boleh. Masa serahan, saya tunjuk caranya satu-satu.'],['Kalau nak tambah fungsi kemudian?','Saya beritahu harga tambahan dulu, dan awak putuskan sebelum saya buat.'],['Bot ni ganti saya terus ke?','Tak. Bot buat kerja yang berulang. Kalau pelanggan nak cakap hal penting, awak yang layan.']],([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`);
 isi('eq',[4,7,5,9,6,10,8,5,9,7,10,6,8,4,7,5],(h,i)=>`<i style="height:${h*10}%;animation-delay:${-i*.17}s"></i>`);
 }</script>
 <script type="module" src="pekan.js"></script>

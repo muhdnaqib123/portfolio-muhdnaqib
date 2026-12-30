@@ -4,21 +4,18 @@ import * as T from './lib/three.module.min.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HENTIAN = [['danial', 'Danial'], ['kemudi', 'Kemudi'], ['video', 'Video animasi'], ['bot', 'Bot Telegram'], ['portal', 'Portal API'],
-  ['autopost', 'Autoposting'], ['elevenlabs', 'ElevenLabs'], ['gayafoto', 'GayaFoto'], ['booth', 'Photobooth'], ['vps', 'Bilik server'], ['makmal', 'Makmal'], ['tempah', 'Tempah bot']];
+const HENTIAN = [['danial', 'Danial'], ['kemudi', 'Kemudi'], ['video', 'Video animasi'], ['portal', 'Portal API'],
+  ['autopost', 'Autoposting'], ['elevenlabs', 'ElevenLabs'], ['booth', 'Photobooth'], ['vps', 'Bilik server'], ['makmal', 'Makmal']];
 const TEKS = {
-  danial: ['Saya Danial. Saya bina bot, app dan video.', '52 pelanggan, 116 order berbayar dan 19 model AI setakat ini.'],
+  danial: ['Saya Danial. Saya bina app, sistem dan video.', '52 pelanggan, 116 order berbayar dan 19 model AI setakat ini.'],
   kemudi: ['Kemudi: Android Auto tanpa dongle', 'App yang hantar Android Auto ke skrin kereta CarbitLink, guna kabel USB sahaja.', ['Buka laman Kemudi', 'https://kemudi.muhdnaqib.my.id'], ['Tengok code', 'https://github.com/muhdnaqib123/kemudi-public']],
   video: ['Video animasi yang dibuat dengan code', 'Kisah benar yang pelik, dalam Bahasa Melayu dan Inggeris.', ['Tengok semua video', '#s-video']],
-  bot: ['Empat bot yang tengah jalan sekarang', 'Semuanya bot Telegram sebenar yang awak boleh cuba.', ['Pilih bot', '#bot']],
   portal: ['Portal API: satu key, 19 model AI', 'Bayar DuitNow QR atau FPX, dan key terus aktif dalam beberapa saat.', ['Buka portal', 'https://portal.muhdnaqib.my.id']],
   autopost: ['Autoposting: siap sekali, terbit sendiri', 'YouTube, TikTok, Facebook, Instagram dan Threads, ikut jadual.', ['Tengok @postmudahbot', 'https://www.threads.com/@postmudahbot']],
   elevenlabs: ['Contributor suara di ElevenLabs', 'Lagu yang awak dengar sekarang pun dijana di situ.', ['Dengar suara saya', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
-  gayafoto: ['GayaFoto: edit banyak gambar sekali gus', 'Pilih satu gaya, semua gambar ikut. Siap dalam browser.', ['Cuba percuma', 'https://muhdnaqib123.github.io/gayafoto/']],
   booth: ['Photobooth: tiga snap jadi satu Polaroid', 'Dua orang boleh tekan shutter serentak dari tempat berbeza.', ['Buka booth', 'https://booth.binadigital.my']],
   vps: ['Bilik server: semua atas satu VPS', 'Bot, portal, app dan backup. Dari kod sampai bil, saya urus sendiri.', ['Tengok susunannya', '#s-vps']],
   makmal: ['Makmal: benda yang saya cuba-cuba', 'Enjin catur 4 KB, automasi borang dan kawalan telefon jarak jauh.', ['Tengok eksperimen', '#s-makmal']],
-  tempah: ['Satu bot Telegram untuk awak, RM59', 'Cerita apa yang awak nak, saya bina sampai jalan.', ['Tempah di Telegram', 'https://t.me/kingsman1299'], ['Tengok pakej', '#s-tempah']],
 };
 const N = HENTIAN.length, JALAN = 41, TAPAK = 57, sudut = i => i / N * Math.PI * 2;
 const W = { oren: '#ff8d1a', tanah: '#ffae52', merah: '#d92a1c', ink: '#191310', biru: '#1d4ed8', putih: '#ffffff', kuning: '#ffe04a', jalan: '#3a2c26' };
@@ -79,7 +76,7 @@ async function mula() {
     for (const x of [-3.2, 3.2]) box(g, .22, 1.1, .22, W.ink, x, 0, 5.2);
     return g;
   });
-  const [gD, gK, gV, gB, gP, gA, gE, gG, gF, gR, gM, gT] = S;
+  const [gD, gK, gV, gP, gA, gE, gF, gR, gM] = S;
 
   // Danial: papan iklan dengan gambar sebenar
   for (const x of [-3, 3]) box(gD, .5, 4, .5, W.ink, x, 0, -1.2);
@@ -90,17 +87,7 @@ async function mula() {
   const jarum = new T.Group(); jarum.position.set(5.6, 11.6, -.8); gK.add(jarum); const js = new T.Shape(); [[0, 1.7], [1.25, -1.3], [0, -.6], [-1.25, -1.3]].forEach((q, i) => js[i ? 'lineTo' : 'moveTo'](...q)); add(jarum, new T.ExtrudeGeometry(js, { depth: .5, bevelSize: .1, bevelThickness: .1, bevelSegments: 2 }), W.putih, 0, 0, -.25); gerak.push(t => { jarum.rotation.y = t; jarum.position.y = 11.6 + Math.sin(t * 1.7) * .25; });
 
   // Video: panggung pandu masuk
-  const tv = ['babi', 'menari', 'molases', 'karansebes', 'emu', 'ulser'].map(n => muat(`img/video-${n}.jpg`));
-  papan(gV, 15.6, 9.2, .6, .35, W.ink, 0, 2.4, -1.4); const layar = skrin(gV, 14.8, 8.33, tv[0], 0, 2.83, -.75); for (const x of [-5.5, 5.5]) box(gV, .8, 2.6, .8, W.merah, x, 0, -1.2);
-  let vi = 0; gerak.push(t => { const n = Math.floor(t / 2.6) % 6; if (n !== vi) { vi = n; layar.material.map = tv[n]; } });
-
-  // Bot: tiga telefon, mesej keluar satu-satu
-  [['Shopee UGC Bot', ['Tampal link produk', 'Tulis skrip...', 'Siap. Ini video awak.']], ['JagaMakan', ['Hantar gambar makan', 'Dah direkod.', 'Streak 7 hari!']], ['Post Mudah', ['Post esok 9 pagi', 'Dah masuk jadual.', 'Dah naik!']], ['BotSakti', ['Kucing naik motor', 'Menjana gambar...', 'Siap. Pilih satu.']]].forEach(([nama, pesan], i) => {
-    const k = kanvas(440, 800, (c, w, h, n = 3) => { c.fillStyle = '#ffe6c7'; c.fillRect(0, 0, w, h); c.fillStyle = W.biru; c.fillRect(0, 0, w, 110); tulis(c, nama, 28, 60, 40, '#fff', 'left'); pesan.slice(0, n).forEach((s, j) => { c.font = '700 31px Archivo'; const q = Math.min(c.measureText(s).width + 44, 400), y = 160 + j * 116, x = j ? 22 : w - q - 22; rr(c, x, y, q, 84, 26, j ? '#fff' : W.ink); tulis(c, s, x + 22, y + 44, 31, j ? W.ink : '#fff', 'left', 700); }); rr(c, 22, h - 96, w - 44, 70, 35, '#fff'); });
-    const p = new T.Group(); p.position.set((i - 1.5) * 4.7, 0, i % 3 ? .2 : -1); p.rotation.y = (1.5 - i) * .11; p.scale.setScalar(.9); gB.add(p);
-    papan(p, 4.9, 9, .5, .6, W.ink, 0, .8, -.3); skrin(p, 4.4, 8, k.t, 0, 1.3, .22); box(p, 3, .9, 1.6, W.merah, 0, 0, 0);
-    let n = 3; gerak.push((t, d, s) => { const q = s === 3 ? 1 + Math.floor((t + i * .5) / 1.1) % 5 : 3; if (q !== n) k.lukis(n = q); p.position.y = Math.sin(t * 1.4 + i) * .12 + .12; });
-  });
+  papan(gV, 15.6, 9.2, .6, .35, W.ink, 0, 2.4, -1.4); const layar = skrin(gV, 14.8, 8.33, muat('img/video-babi.jpg'), 0, 2.83, -.75); for (const x of [-5.5, 5.5]) box(gV, .8, 2.6, .8, W.merah, x, 0, -1.2);
 
   // Portal: menara model berpusing dan kunci
   const model = ['GPT', 'DeepSeek', 'GLM', 'Qwen', 'Kimi', 'MiniMax'];
@@ -121,12 +108,6 @@ async function mula() {
   cyl(gE, 1.9, 2.2, .5, W.ink, 0, .3, -.6, 32); cyl(gE, .28, .28, 3.4, W.ink, 0, .6, -.6);
   const mik = new T.Group(); mik.position.set(0, 4, -.6); gE.add(mik); cyl(mik, 1.55, 1.1, 3.4, W.ink, 0, 0, 0, 28); cyl(mik, 1.75, 1.75, .5, W.oren, 0, 3.4, 0, 28); add(mik, new T.CapsuleGeometry(1.7, 1.3, 8, 28), '#d9d3cf', 0, 5.2, 0); for (let y = 4.3; y < 6.6; y += .55) add(mik, new T.TorusGeometry(1.71, .07, 6, 36), '#8b817b', 0, y, 0).rotation.x = Math.PI / 2;
   for (let i = 0; i < 12; i++) { const x = (i < 6 ? -7.8 + i : i - 3.2), o = box(gE, .68, 1, .68, i % 3 ? W.putih : W.merah, x, .3, -1); o.geometry.translate(0, .5, 0); o.position.y = .3; gerak.push(t => o.scale.y = 1.2 + Math.abs(Math.sin(t * 2.3 + i * 1.1) + Math.sin(t * 3.7 + i * .6)) * 2.6); }
-
-  // GayaFoto: kamera gergasi, denyar, gambar preset
-  papan(gG, 11, 6.8, 3, .8, W.ink, 0, .3, -3); box(gG, 4, 1.3, 2.6, W.ink, 0, 7, -1.6); box(gG, 1.6, .7, 1.4, W.merah, -3.8, 7.05, -1.6);
-  const lensa = new T.Group(); lensa.position.set(0, 3.7, .4); lensa.rotation.x = Math.PI / 2; gG.add(lensa); cyl(lensa, 2.7, 2.7, 1.4, '#3a302b', 0, -.7, 0, 40); cyl(lensa, 2.35, 2.35, .3, W.oren, 0, .6, 0, 40); cyl(lensa, 2, 2, .3, '#274b8f', 0, .75, 0, 40); add(lensa, new T.SphereGeometry(.45, 12, 10), '#cfe0fb', -.7, 1, -.8, false);
-  const kilat = box(gG, 2.6, 1, .2, new T.MeshBasicMaterial({ color: '#fff' }), 0, 7.15, -.25); gerak.push(t => { const u = t % 3; kilat.material.color.setScalar(u < .16 ? 1 : .55); kilat.scale.set(u < .16 ? 1.25 : 1, u < .16 ? 1.4 : 1, 1); });
-  const foto = muat('img/gaya-kad.jpg'); ['#ffffff', '#ffcf8a', '#9fc4ff'].forEach((c, i) => { const k = new T.Group(); k.position.set([-6.6, 6.6, 7.4][i], [1, 1, 4.6][i], [1.6, 1.6, -.5][i]); k.rotation.z = [.12, -.1, .08][i]; gG.add(k); box(k, 3.3, 3, .12, W.putih, 0, -1.2, 0); const s = skrin(k, 2.9, 2.2, foto, 0, -.6, .08); s.material.color.set(c); });
 
   // Photobooth: pondok, tirai dan strip Polaroid keluar
   box(gF, 8, 9, 5.4, W.merah, -1.8, .3, -2.4); box(gF, 8.4, .6, 5.8, W.putih, -1.8, 9.3, -2.4); box(gF, 3.4, 6.2, .2, W.ink, -3.6, .3, .35);
@@ -149,12 +130,6 @@ async function mula() {
   const kd = new T.Shape(); [[-1.5, 0], [1.6, 0], [1.3, 1.4], [1.5, 3], [1, 4.6], [.2, 5.5], [-.1, 6.3], [-.5, 5.5], [-1.5, 4.7], [-2.5, 3.9], [-2.3, 3.1], [-1.5, 3.1], [-.6, 3.4], [-1.1, 2.2], [-1.4, 1]].forEach((q, i) => kd[i ? 'lineTo' : 'moveTo'](...q));
   const kuda = new T.Group(); kuda.position.set(-1, 1, -2.4); kuda.rotation.y = .35; gM.add(kuda); cyl(kuda, 1.9, 2.2, .9, W.biru, 0, -.2, .5, 28); add(kuda, new T.ExtrudeGeometry(kd, { depth: 1, bevelSize: .15, bevelThickness: .15, bevelSegments: 2 }), W.biru, 0, .8, 0);
 
-  // Tempah: stesen minyak dengan papan harga
-  for (const x of [-5, 2.4]) box(gT, .7, 6, .7, W.putih, x, 0, -1); box(gT, 11, 1.4, 7.4, W.merah, -1.3, 6, -1); box(gT, 11.1, .35, 7.5, W.putih, -1.3, 6.5, -1);
-  for (const x of [-3.2, .6]) { box(gT, 1.7, 3.1, 1.2, W.biru, x, .3, -.6); box(gT, 1.2, .9, .1, '#dce9ff', x, 2.1, .02); cyl(gT, .1, .1, 1.6, W.ink, x + 1, 1.2, -.4, 8); }
-  const harga = kanvas(400, 760, (c, w, h) => { rr(c, 0, 0, w, h, 40, W.ink); tulis(c, 'Bot', w / 2, 90, 80, '#fff'); tulis(c, 'RM149', w / 2, 210, 68, '#b9a99f'); c.strokeStyle = W.merah; c.lineWidth = 12; c.beginPath(); c.moveTo(78, 226); c.lineTo(322, 194); c.stroke(); rr(c, 24, 300, w - 48, 300, 28, W.kuning); tulis(c, 'RM', w / 2, 365, 76, W.ink); tulis(c, '59', w / 2, 490, 200, W.ink); tulis(c, 'harga promo', w / 2, 675, 52, '#fff', 'center', 700); }).t;
-  box(gT, .7, 3, .7, W.ink, 6.8, 0, -.4); const hp = skrin(gT, 4.6, 8.74, harga, 6.8, 2, .15); hp.material.transparent = true; papan(gT, 4.6, 8.74, .4, .45, W.ink, 6.8, 2, -.3);
-
   // ---- kereta
   const kereta = new T.Group(), badan = new T.Group(); kereta.add(badan); scene.add(kereta);
   const sisi = (q, d, m, z) => { const s = new T.Shape(); q.forEach((p, i) => s[i ? 'lineTo' : 'moveTo'](...p)); return add(badan, new T.ExtrudeGeometry(s, { depth: d, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }), m, 0, 0, z); };
@@ -165,7 +140,7 @@ async function mula() {
   const roda = []; for (const x of [-1.35, 1.4]) for (const z of [-.95, .95]) { const r = new T.Group(); r.position.set(x, .44, z); kereta.add(r); const w = cyl(r, .44, .44, .32, W.ink, 0, -.16, 0, 18), v = cyl(r, .22, .22, .34, '#e6ddd6', 0, -.17, 0, 10); void w; void v; const p = new T.Group(); p.position.copy(r.position); kereta.add(p); r.position.set(0, 0, 0); r.rotation.x = Math.PI / 2; p.add(r); roda.push(p); }
 
   // kon yang boleh dilanggar
-  const kon = []; for (let i = 0; i < 24; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .05, r = JALAN + [0, -.9, .9][i % 3], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
+  const kon = []; for (let i = 0; i < N * 3; i++) { const a = sudut(Math.floor(i / 3)) + Math.PI / N + (i % 3 - 1) * .05, r = JALAN + [0, -.9, .9][i % 3], g = new T.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); cyl(g, .07, .42, 1.15, '#ff5a1f', 0, .08, 0, 12); cyl(g, .21, .29, .26, W.putih, 0, .48, 0, 12); box(g, 1, .1, 1, W.ink, 0, 0, 0); scene.add(g); kon.push({ g, v: null, s: new T.Vector3() }); }
 
   // ---- keadaan: a = sudut kereta sekarang, mau = sudut yang diminta oleh scroll
   const st = { x: JALAN, z: 0, h: Math.PI / 2, v: 0, a: 0, mau: 0, p: 0, di: -1, balik: 0, arah: 1 };
@@ -303,7 +278,7 @@ async function mula() {
   let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); } else if (sedang) pasang(); });
 
   // ---- video YouTube sebenar pada skrin panggung: main tanpa bunyi, penonton boleh buka bunyi sendiri
-  const VID = [...document.querySelectorAll('#vid a')].map(a => new URL(a.href).searchParams.get('v')), kotak = $('yt'), iv = HENTIAN.findIndex(q => q[0] === 'video');
+  const VID = $('utama').dataset.v, kotak = $('yt'), iv = HENTIAN.findIndex(q => q[0] === 'video');
   let yt = null, ytMain = false, ytBunyi = false, ytDekat = false; const sudutLayar = new T.Vector3();
   const suruh = (func, args = []) => yt?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
   addEventListener('message', e => {
@@ -313,7 +288,7 @@ async function mula() {
   });
   function panggung() {
     const di = Math.abs(st.p - iv) < .02 && Math.abs(st.v) < .5 && !anim;
-    if (!yt && !tenang && Math.abs(st.p - iv) < 1.1) { yt = document.createElement('iframe'); yt.title = 'Video animasi di YouTube'; yt.allow = 'autoplay; encrypted-media; picture-in-picture'; yt.referrerPolicy = 'strict-origin-when-cross-origin'; yt.src = `https://www.youtube-nocookie.com/embed/${VID[0]}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${VID.join(',')}&origin=${encodeURIComponent(location.origin)}`; yt.onload = () => { const q = setInterval(() => { yt.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); if (ytMain) clearInterval(q); }, 500); setTimeout(() => clearInterval(q), 20000); }; kotak.append(yt); }
+    if (!yt && !tenang && Math.abs(st.p - iv) < 1.1) { yt = document.createElement('iframe'); yt.title = 'Video animasi di YouTube'; yt.allow = 'autoplay; encrypted-media; picture-in-picture'; yt.referrerPolicy = 'strict-origin-when-cross-origin'; yt.src = `https://www.youtube-nocookie.com/embed/${VID}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${VID}&origin=${encodeURIComponent(location.origin)}`; yt.onload = () => { const q = setInterval(() => { yt.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); if (ytMain) clearInterval(q); }, 500); setTimeout(() => clearInterval(q), 20000); }; kotak.append(yt); }
     if (di !== ytDekat) { ytDekat = di; suruh(di ? 'playVideo' : 'pauseVideo'); if (!di && ytBunyi) { suruh('mute'); ytBunyi = false; pasang(); } }
     const buka = di && ytMain; kotak.classList.toggle('buka', buka); if (!buka) return;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of [[-7.4, -4.165], [7.4, 4.165], [-7.4, 4.165], [7.4, -4.165]]) { sudutLayar.set(x, y, 0); layar.localToWorld(sudutLayar).project(cam); const a = (sudutLayar.x + 1) / 2 * w, b = (1 - sudutLayar.y) / 2 * h; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }

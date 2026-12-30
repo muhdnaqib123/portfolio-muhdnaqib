@@ -1,6 +1,6 @@
 # muhdnaqib.my.id
 
-Portfolio Muhd Naqib (Danial). Satu gerakan scroll memandu kereta ke satu hentian; setiap hentian ialah satu projek. Selepas hentian terakhir, halaman bersambung ke harga dan soalan lazim.
+Portfolio Muhd Naqib (Danial). Satu gerakan scroll memandu kereta ke satu hentian; setiap hentian ialah satu projek. Selepas hentian terakhir, halaman bersambung ke butiran setiap projek.
 
 Live: https://muhdnaqib.my.id (GitHub Pages, CNAME)
 

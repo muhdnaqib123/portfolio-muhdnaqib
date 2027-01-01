@@ -36,13 +36,13 @@ const muatGigi = i => { if (gigi[i]) return; const o = gigi[i] = new Image(); o.
 muatGigi(0);
 function saizRoda() {
   const lebar = Math.min(1104, Math.round(dail.clientWidth * Math.min(devicePixelRatio || 1, 2))); if (!lebar) return; roda.width = lebar; roda.height = Math.round(lebar * 3.56 / 5.52); rAkhir = null;
-  const D = nom.width = nom.height = Math.ceil(4.706 / 5.52 * lebar), c = nom.getContext('2d'), s = D / 456; c.translate(D / 2, D / 2); c.scale(s, s); c.strokeStyle = c.fillStyle = '#dfd0a6'; c.font = '400 40px Federo,serif'; c.textAlign = 'center';
+  const D = nom.width = nom.height = Math.ceil(4.706 / 5.52 * lebar), c = nom.getContext('2d'), s = D / 456; c.translate(D / 2, D / 2); c.scale(s, s); c.strokeStyle = c.fillStyle = '#dfd0a6'; c.font = '400 40px Jost,sans-serif'; c.textAlign = 'center';
   for (let i = 0; i < 100; i++) { c.save(); c.rotate(i * Math.PI / 50); c.lineWidth = i % 10 ? 1.3 : 2.4; c.beginPath(); c.moveTo(0, -221); c.lineTo(0, -221 + (i % 10 ? i % 5 ? 9 : 15 : 21)); c.stroke(); if (i % 10 === 0) c.fillText(i / 10, 0, -165); c.restore(); }
 }
 function lukisRoda(k, sudut) {
   nom.style.transform = `rotate(${-sudut.toFixed(2)}deg)`; const g = gigi[k]?.sedia ? gigi[k] : gigi[0]; if (g?.sedia && g !== rAkhir) { rAkhir = g; rx.drawImage(g, 0, 0, roda.width, roda.height); }
 }
-document.fonts?.load('40px Federo', '0123456789').then(saizRoda).catch(() => {});
+document.fonts?.load('40px Jost', '0123456789').then(saizRoda).catch(() => {});
 const muat = o => o.querySelectorAll?.('[data-src]').forEach(g => { g.src = g.dataset.src; delete g.dataset.src; });
 const muatSemua = () => { muat(document); for (let i = 1; i < 12; i++) muatGigi(i); }; if (document.readyState === 'complete') setTimeout(muatSemua, 300); else addEventListener('load', () => setTimeout(muatSemua, 300));
 

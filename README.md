@@ -11,3 +11,4 @@ Live: https://muhdnaqib.my.id (GitHub Pages, CNAME)
 - `lagu.mp3`: lagu latar (Cambrioleur, Mathieu Lamboley). Mula selepas ketikan pertama; ikon pembesar suara ingat pilihan.
 
 Cuba di komputer: `python3 -m http.server`, kemudian buka http://localhost:8000. Tiada langkah build.
+- `catur.js`: papan catur 3D (ganti senarai projek). Sumber dalam `alat/catur.src.js`; arahan bina di baris atas fail itu.

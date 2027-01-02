@@ -2,16 +2,16 @@
 // Teks pendek ada dalam TEKS. Butiran penuh ada dalam index.html, selepas hentian terakhir.
 const $ = id => document.getElementById(id), tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TEKS = [
-  ['Saya bina app, sistem dan video', 'Semuanya terkunci di sini. Cuba buka.'],
-  ['Android Auto tanpa dongle', 'Kemudi, app untuk skrin kereta. Guna kabel USB sahaja.', ['Buka laman Kemudi', 'https://kemudi.muhdnaqib.my.id'], ['Tengok code', 'https://github.com/muhdnaqib123/kemudi-public']],
-  ['Video animasi dari code', 'Kisah benar yang pelik. Doktor ini minum bakteria, kemudian menang Nobel.', ['Tonton di YouTube', 'https://www.youtube.com/watch?v=a1GWQmXbeuM'], ['Video lain', '#s-video']],
-  ['Satu key, 19 model AI', 'Portal API. Bayar DuitNow QR atau FPX, key terus aktif.', ['Buka portal', 'https://portal.muhdnaqib.my.id']],
-  ['Siap sekali, terbit sendiri', 'Autoposting ke YouTube, TikTok, Facebook, Instagram dan Threads.', ['Tengok @postmudahbot', 'https://www.threads.com/@postmudahbot']],
-  ['Suara saya di ElevenLabs', 'Ada dalam galeri suara AI mereka. Cuba dengar.', ['Dengar suara saya', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
-  ['Tiga snap jadi satu Polaroid', 'Photobooth. Dua orang tekan shutter serentak dari tempat berbeza.', ['Buka booth', 'https://booth.binadigital.my']],
-  ['Semua atas satu server', 'Bot, portal, app dan backup. Saya urus sendiri.', ['Tengok susunannya', '#s-vps']],
-  ['Makmal: benda yang saya cuba', 'Enjin catur 4 KB, automasi borang dan kawalan telefon jarak jauh.', ['Tengok eksperimen', '#s-makmal']],
-  ['Dah terbuka. Jom bina sesuatu.', 'Mesej ringkas pun tak apa.', ['Telegram', 'https://t.me/kingsman1299'], ['Threads', 'https://www.threads.com/@naqibstagram']],
+  ['I build apps, systems and videos', 'It is all locked in here. Try to open it.'],
+  ['Android Auto without a dongle', 'Kemudi, an app for car screens. Just a USB cable.', ['Open the Kemudi site', 'https://kemudi.muhdnaqib.my.id'], ['View code', 'https://github.com/muhdnaqib123/kemudi-public']],
+  ['Animated videos from code', 'Odd true stories. This doctor drank bacteria, then won a Nobel Prize.', ['Watch on YouTube', 'https://www.youtube.com/watch?v=a1GWQmXbeuM'], ['More videos', '#s-video']],
+  ['One key, 19 AI models', 'API portal. Pay by DuitNow QR or FPX, your key is live at once.', ['Open the portal', 'https://portal.muhdnaqib.my.id']],
+  ['Set up once, publish on its own', 'Autoposting to YouTube, TikTok, Facebook, Instagram and Threads.', ['See @postmudahbot', 'https://www.threads.com/@postmudahbot']],
+  ['My voice on ElevenLabs', 'Listed in their AI voice gallery. Have a listen.', ['Hear my voice', 'https://elevenlabs.io/voices/bmdBbywcyMlPRH2Q71jD']],
+  ['Three snaps become one Polaroid', 'Photobooth. Two people press the shutter at once from different places.', ['Open the booth', 'https://booth.binadigital.my']],
+  ['Everything on one server', 'Bots, the portal, apps and backups. I run it all myself.', ['See the setup', '#s-vps']],
+  ['Lab: things I tinker with', 'A 4 KB chess engine, form automation and remote phone control.', ['See the experiments', '#s-makmal']],
+  ["It's open. Let's build something.", 'A short message is fine too.', ['Telegram', 'https://t.me/kingsman1299'], ['Threads', 'https://www.threads.com/@naqibstagram']],
 ];
 const ISI = [, ['bingkai', 'img/kemudi.jpg'], ['bingkai', 'besi/ulser.mp4'], ['portal'], ['autopost'], ['elevenlabs'], ['bingkai', 'img/booth.jpg'], ['vps'], ['makmal']];
 const N = TEKS.length, AKHIR = N - 1, had = (v, a, b) => Math.max(a, Math.min(b, v)), licin = t => { t = had(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -112,16 +112,17 @@ addEventListener('scroll', () => {
   clearTimeout(tunda); tunda = setTimeout(() => { if (anim) return; const i = diMana(); if (i < N && Math.abs(scrollY - i * h) > 2) pergi(i); else kini = i; }, 160);
 }, { passive: true });
 
-// ---- lagu dan bunyi: browser hanya benarkan bunyi selepas ketikan pertama
+// ---- music and sound: play on load; if blocked, start on the first user gesture of any kind
 const lagu = new Audio('lagu.mp3'); lagu.loop = true; lagu.volume = .35; lagu.preload = 'none';
 let mahu = true; try { mahu = localStorage.lagu !== 'tutup'; } catch { /* tiada storan */ }
 let ac = null; const sampel = {};
 function bukaBunyi() { if (ac) return; try { ac = new AudioContext(); } catch { return; } for (const n of ['klik', 'pintu']) fetch(`bunyi/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { sampel[n] = b; }).catch(() => {}); }
+const GESTUR = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
 const bunyi = (n, v, r = 1) => { if (!mahu || !ac || ac.state !== 'running' || !sampel[n]) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = sampel[n]; s.playbackRate.value = r; g.gain.value = v; s.connect(g).connect(ac.destination); s.start(); };
 lagu.onplay = lagu.onpause = () => { $('lagu').setAttribute('aria-pressed', !lagu.paused); };
 const pasang = () => { if (mahu && lagu.paused && !document.hidden) lagu.play().then(henti).catch(() => {}); };
-const cuba = e => { if (e.target.closest?.('#lagu')) return; if (mahu) { bukaBunyi(); ac?.resume(); } pasang(); }, henti = () => ['pointerup', 'touchend', 'keydown'].forEach(n => removeEventListener(n, cuba));
-if (mahu) for (const n of ['pointerup', 'touchend', 'keydown']) addEventListener(n, cuba);
+const cuba = e => { if (e.target.closest?.('#lagu')) return; if (mahu) { bukaBunyi(); ac?.resume(); } pasang(); }, henti = () => GESTUR.forEach(n => removeEventListener(n, cuba));
+if (mahu) { pasang(); for (const n of GESTUR) addEventListener(n, cuba, { passive: true }); }
 $('lagu').onclick = () => { mahu = lagu.paused; henti(); try { localStorage.lagu = mahu ? 'buka' : 'tutup'; } catch { /* tiada storan */ } if (mahu) { bukaBunyi(); ac?.resume(); pasang(); } else lagu.pause(); };
 let sedang = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { sedang = !lagu.paused; lagu.pause(); klip.pause(); } else if (sedang) pasang(); });
 

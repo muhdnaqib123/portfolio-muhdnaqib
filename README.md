@@ -1,14 +1,14 @@
 # muhdnaqib.my.id
 
-Portfolio Muhd Naqib Danial. Peti besi di Paris waktu malam: satu gerakan scroll memusing dail ke satu nombor, dan setiap nombor ialah satu projek. Selepas hentian terakhir, halaman bersambung ke butiran setiap projek.
+Muhd Naqib Danial's portfolio. An iron safe in Paris at night: each scroll step turns the dial to a number, and each number is a project. After the last stop, the page continues into the full details of every project.
 
 Live: https://muhdnaqib.my.id (GitHub Pages, CNAME)
 
-- `index.html`: gaya dan butiran penuh setiap projek (versi biasa jika JavaScript tiada).
-- `besi.js`: scroll, dail, petak, pintu, lampu suluh dan bunyi. Teks pendek pada peti besi ada dalam `TEKS`.
-- `besi/`: lapisan yang dirender dalam Blender dan klip video. `alat/peti_besi.py` merender semula (`pip install bpy`).
-- `bunyi/`: bunyi klik dan pintu.
-- `lagu.mp3`: lagu latar (Cambrioleur, Mathieu Lamboley). Mula selepas ketikan pertama; ikon pembesar suara ingat pilihan.
+- `index.html`: styles and full details of every project (the regular version when JavaScript is off).
+- `besi.js`: scrolling, dial, compartment, door, flashlight and sound. The short text on the safe lives in `TEKS`.
+- `besi/`: layers rendered in Blender, plus video clips. `alat/peti_besi.py` re-renders them (`pip install bpy`).
+- `bunyi/`: click and door sounds.
+- `lagu.mp3`: background music (Cambrioleur, Mathieu Lamboley). Starts on page load, or on the first user gesture if the browser blocks autoplay. The speaker icon remembers your choice.
 
-Cuba di komputer: `python3 -m http.server`, kemudian buka http://localhost:8000. Tiada langkah build.
-- `catur.js`: papan catur 3D (ganti senarai projek). Sumber dalam `alat/catur.src.js`; arahan bina di baris atas fail itu.
+Try it locally: `python3 -m http.server`, then open http://localhost:8000. No build step.
+- `catur.js`: 3D chessboard (replaces the project list). Source is in `alat/catur.src.js`; build instructions are at the top of that file.
